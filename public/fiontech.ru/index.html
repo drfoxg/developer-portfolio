@@ -1,465 +1,508 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <!-- База -->
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <head>
+        <!-- База -->
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <!-- SEO -->
-    <title>Анатолий Борисов — Full-stack разработчик</title>
-    <meta
-      name="description"
-      content="Разработка веб-приложений: PHP, Laravel, Vue, DevOps."
-    />
+        <!-- SEO -->
+        <title>Анатолий Борисов — Full-stack разработчик</title>
+        <meta
+            name="description"
+            content="Разработка веб-приложений: PHP, Laravel, Vue, DevOps."
+        />
 
-    <!-- Open Graph -->
-    <meta
-      property="og:title"
-      content="Анатолий Борисов — Full-stack разработка"
-    />
-    <meta
-      property="og:description"
-      content="PHP, Laravel, Vue, DevOps. Создание и поддержка веб-приложений."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://fiontech.ru" />
-    <meta property="og:image" content="assets/img/og-fiontech.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+        <!-- Open Graph -->
+        <meta
+            property="og:title"
+            content="Анатолий Борисов — Full-stack разработка"
+        />
+        <meta
+            property="og:description"
+            content="PHP, Laravel, Vue, DevOps. Создание и поддержка веб-приложений."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://fiontech.ru" />
+        <meta property="og:image" content="assets/img/og-fiontech.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
 
-    <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico" />
+        <!-- Favicon -->
+        <link rel="icon" href="/favicon.ico" />
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-      rel="stylesheet"
-    />
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+            rel="stylesheet"
+        />
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css" />
+        <!-- CSS -->
+        <link rel="stylesheet" href="css/style.css" />
 
-    <!-- Основной JS -->
-    <script defer src="js/main.js"></script>
+        <!-- Основной JS -->
+        <script defer src="js/main.js"></script>
 
-    <!-- Доп. модули -->
-    <script defer src="js/skills.js"></script>
-    <script defer src="js/footer.js"></script>
+        <!-- Доп. модули -->
+        <script defer src="js/skills.js"></script>
+        <script defer src="js/footer.js"></script>
 
-    <!-- Schema.org (JSON-LD) — это не JS-логика. -->
-    <!-- Её НЕ нужно выносить в .js файл. -->
-    <!-- Google не гарантирует обработку JSON-LD, подгруженного через defer/async из внешнего JS. -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Person",
-            "@id": "https://fiontech.ru/#person",
-            "name": "Анатолий Борисов",
-            "jobTitle": "Full-stack разработчик",
-            "url": "https://fiontech.ru",
-            "sameAs": [
-              "https://github.com/drfoxg",
-              "https://linkedin.com/in/username"
-            ],
-            "knowsAbout": [
-              "PHP",
-              "Laravel",
-              "Vue.js",
-              "REST API",
-              "Docker",
-              "MySQL",
-              "PostgreSQL"
-            ]
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://fiontech.ru/#website",
-            "url": "https://fiontech.ru",
-            "name": "Fiontech — Full-stack разработка",
-            "publisher": {
-              "@id": "https://fiontech.ru/#person"
+        <!-- Schema.org (JSON-LD) — это не JS-логика. -->
+        <!-- Её НЕ нужно выносить в .js файл. -->
+        <!-- Google не гарантирует обработку JSON-LD, подгруженного через defer/async из внешнего JS. -->
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "Person",
+                        "@id": "https://fiontech.ru/#person",
+                        "name": "Анатолий Борисов",
+                        "jobTitle": "Full-stack разработчик",
+                        "url": "https://fiontech.ru",
+                        "sameAs": [
+                            "https://github.com/drfoxg",
+                            "https://linkedin.com/in/username"
+                        ],
+                        "knowsAbout": [
+                            "PHP",
+                            "Laravel",
+                            "Vue.js",
+                            "REST API",
+                            "Docker",
+                            "MySQL",
+                            "PostgreSQL"
+                        ]
+                    },
+                    {
+                        "@type": "WebSite",
+                        "@id": "https://fiontech.ru/#website",
+                        "url": "https://fiontech.ru",
+                        "name": "Fiontech — Full-stack разработка",
+                        "publisher": {
+                            "@id": "https://fiontech.ru/#person"
+                        }
+                    },
+                    {
+                        "@type": "Service",
+                        "@id": "https://fiontech.ru/#service-backend",
+                        "name": "Backend-разработка",
+                        "provider": {
+                            "@id": "https://fiontech.ru/#person"
+                        },
+                        "areaServed": "Worldwide",
+                        "serviceType": "Web Development",
+                        "description": "Разработка и поддержка backend-приложений на PHP, Laravel, REST API."
+                    }
+                ]
             }
-          },
-          {
-            "@type": "Service",
-            "@id": "https://fiontech.ru/#service-backend",
-            "name": "Backend-разработка",
-            "provider": {
-              "@id": "https://fiontech.ru/#person"
-            },
-            "areaServed": "Worldwide",
-            "serviceType": "Web Development",
-            "description": "Разработка и поддержка backend-приложений на PHP, Laravel, REST API."
-          }
-        ]
-      }
-    </script>
+        </script>
 
-    <!-- Аналитика (async!) -->
-    <!-- Яндекс.Метрика или Google Analytics здесь -->
-  </head>
-  <body>
-    <div class="navbar container">
-      <img src="assets/img/logo.svg" alt="Логотип" class="navbar-logo" />
-      <nav class="navigation">
-        <ul class="nav-list">
-          <li class="nav-item">
-            <a href="#main" class="nav-link active">Главная</a>
-          </li>
-          <li class="nav-item">
-            <a href="#portfolio" class="nav-link">Проекты</a>
-          </li>
-          <li class="nav-item">
-            <a href="#developer" class="nav-link">Обо мне</a>
-          </li>
-          <li class="nav-item">
-            <a href="#feedback" class="nav-link">Связаться</a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-    <!-- ./navbar -->
-    <header class="header container" id="main">
-      <div class="header-photo">
-        <img
-          src="assets/img/memoji.png"
-          alt="Анатолий Борисов"
-          class="header-photo-image"
-        />
-      </div>
-      <!-- /.header-photo -->
-      <div class="header-text">
-        <strong class="header-strong">Привет 👋</strong>
-        <h1 class="header-heading">
-          <span class="header-primary">Я Full-stack разработчик и DevOps</span
-          ><br />
-          Меня зовут Анатолий Борисов и я делаю сайты для людей и компаний
-        </h1>
-        <div class="header-links">
-          <ul class="social-list">
-            <li class="social-items">
-              <a href="" class="social-link"
-                ><img
-                  src="assets/img/icons/linkedin.svg"
-                  alt="linkedin"
-                  class="social-logo"
-              /></a>
-            </li>
-            <li class="social-items">
-              <a href="" class="social-link"
-                ><img
-                  src="assets/img/icons/twitter.svg"
-                  alt="twitter"
-                  class="social-logo"
-              /></a>
-            </li>
-            <li class="social-items">
-              <a href="" class="social-link"
-                ><img
-                  src="assets/img/icons/github.svg"
-                  alt="github"
-                  class="social-logo"
-              /></a>
-            </li>
-            <li class="social-items">
-              <a href="" class="social-link"
-                ><img
-                  src="assets/img/icons/stackoverflow.svg"
-                  alt="stackoverflow"
-                  class="social-logo"
-              /></a>
-            </li>
-            <li class="social-items">
-              <a href="" class="social-link"
-                ><img
-                  src="assets/img/icons/youtube.svg"
-                  alt="youtube"
-                  class="social-logo"
-              /></a>
-            </li>
-          </ul>
-          <a
-            href="/assets/docs/cv.pdf"
-            class="cv-download"
-            download
-            target="_blank"
-            rel="noopener"
-          >
-            <img
-              src="assets/img/icons/download.svg"
-              alt="download-icon"
-              class="cv-icon"
-            />
-            <span class="cv-text">Скачать резюме</span>
-          </a>
+        <!-- Аналитика (async!) -->
+        <!-- Яндекс.Метрика или Google Analytics здесь -->
+    </head>
+    <body>
+        <div class="navbar container">
+            <img src="assets/img/logo.svg" alt="Логотип" class="navbar-logo" />
+            <nav class="navigation">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#main" class="nav-link active">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#portfolio" class="nav-link">Проекты</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#developer" class="nav-link">Обо мне</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#feedback" class="nav-link">Связаться</a>
+                    </li>
+                </ul>
+            </nav>
         </div>
-        <!-- /.links -->
-      </div>
-      <!-- /.header-text -->
-    </header>
-    <!-- /.header -->
-    <section class="portfolio container" id="portfolio">
-      <h2 class="section-heading">Мои последние проекты</h2>
-      <p class="section-subtitle">Подборка работ за 2024–2025 годы</p>
-      <div class="cards">
-        <div class="card">
-          <img
-            src="assets/img/portfolio/image-1.jpg"
-            alt="Мобильное приложение"
-            class="card-image"
-          />
-          <div class="card-text-wrapper">
-            <div class="card-title">Мобильное приложение</div>
-            <ul class="tags">
-              <li class="tags-item"><span class="tags-label">HTML</span></li>
-              <li class="tags-item"><span class="tags-label">CSS</span></li>
-              <li class="tags-item">
-                <span class="tags-label">JavaScript</span>
-              </li>
-              <li class="tags-item"><span class="tags-label">Git</span></li>
-              <li class="tags-item"><span class="tags-label">Vitejs</span></li>
-            </ul>
-            <p class="card-text">
-              Excepteur sint occaecat cupidatat non proident, sunt in culpa qui
-              officia deserunt mollit anim id est laborum.
-            </p>
-            <div class="card-buttons">
-              <a href="#" class="card-button"
-                ><img
-                  src="assets/img/icons/code.svg"
-                  alt="code icon"
-                  class="card-button-icon"
-                /><span class="card-button-text">Код</span></a
-              ><a href="#" class="card-button"
-                ><img
-                  src="assets/img/icons/demo.svg"
-                  alt="demo icon"
-                  class="card-button-icon"
-                /><span class="card-button-text">Демо</span></a
-              >
+        <!-- ./navbar -->
+        <header class="header container" id="main">
+            <div class="header-photo">
+                <img
+                    src="assets/img/memoji.png"
+                    alt="Анатолий Борисов"
+                    class="header-photo-image"
+                />
             </div>
-          </div>
-          <!-- /.card-text-wrapper -->
-        </div>
-        <!-- /.card -->
-        <div class="card">
-          <img
-            src="assets/img/portfolio/image-2.jpg"
-            alt="Мобильное приложение"
-            class="card-image"
-          />
-          <div class="card-text-wrapper">
-            <div class="card-title">Одностраничный промо-сайт</div>
-            <ul class="tags">
-              <li class="tags-item"><span class="tags-label">HTML</span></li>
-              <li class="tags-item"><span class="tags-label">CSS</span></li>
-            </ul>
-            <p class="card-text">
-              Excepteur sint occaecat cupidatat non proident, sunt in culpa qui
-              officia deserunt mollit anim id est laborum.
-            </p>
-            <div class="card-buttons">
-              <a href="#" class="card-button"
-                ><img
-                  src="assets/img/icons/code.svg"
-                  alt="code icon"
-                  class="card-button-icon"
-                /><span class="card-button-text">Код</span></a
-              ><a href="#" class="card-button"
-                ><img
-                  src="assets/img/icons/demo.svg"
-                  alt="demo icon"
-                  class="card-button-icon"
-                /><span class="card-button-text">Демо</span></a
-              >
+            <!-- /.header-photo -->
+            <div class="header-text">
+                <strong class="header-strong">Привет 👋</strong>
+                <h1 class="header-heading">
+                    <span class="header-primary"
+                        >Я Full-stack разработчик и DevOps</span
+                    ><br />
+                    Меня зовут Анатолий Борисов и я делаю сайты для людей и
+                    компаний
+                </h1>
+                <div class="header-links">
+                    <ul class="social-list">
+                        <li class="social-items">
+                            <a href="" class="social-link"
+                                ><img
+                                    src="assets/img/icons/linkedin.svg"
+                                    alt="linkedin"
+                                    class="social-logo"
+                            /></a>
+                        </li>
+                        <li class="social-items">
+                            <a href="" class="social-link"
+                                ><img
+                                    src="assets/img/icons/twitter.svg"
+                                    alt="twitter"
+                                    class="social-logo"
+                            /></a>
+                        </li>
+                        <li class="social-items">
+                            <a href="" class="social-link"
+                                ><img
+                                    src="assets/img/icons/github.svg"
+                                    alt="github"
+                                    class="social-logo"
+                            /></a>
+                        </li>
+                        <li class="social-items">
+                            <a href="" class="social-link"
+                                ><img
+                                    src="assets/img/icons/stackoverflow.svg"
+                                    alt="stackoverflow"
+                                    class="social-logo"
+                            /></a>
+                        </li>
+                        <li class="social-items">
+                            <a href="" class="social-link"
+                                ><img
+                                    src="assets/img/icons/youtube.svg"
+                                    alt="youtube"
+                                    class="social-logo"
+                            /></a>
+                        </li>
+                    </ul>
+                    <a
+                        href="/assets/docs/cv.pdf"
+                        class="cv-download"
+                        download
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <img
+                            src="assets/img/icons/download.svg"
+                            alt="download-icon"
+                            class="cv-icon"
+                        />
+                        <span class="cv-text">Скачать резюме</span>
+                    </a>
+                </div>
+                <!-- /.links -->
             </div>
-          </div>
-          <!-- /.card-text-wrapper -->
-        </div>
-        <!-- /.card -->
-      </div>
-      <!-- /.cards -->
-    </section>
-    <!-- /.portfolio -->
-    <section class="developer container" id="developer">
-      <div class="developer-photo-wrapper">
-        <img
-          src="assets/img/anatoliy-borisov-fullstack-developer.jpg"
-          alt="Анатолий
+            <!-- /.header-text -->
+        </header>
+        <!-- /.header -->
+        <section class="portfolio container" id="portfolio">
+            <h2 class="section-heading">Мои последние проекты</h2>
+            <p class="section-subtitle">Подборка работ за 2024–2026 годы</p>
+            <div class="cards">
+                <div class="card">
+                    <img
+                        src="assets/img/portfolio/image-1.jpg"
+                        alt="Мобильное приложение"
+                        class="card-image"
+                    />
+                    <div class="card-text-wrapper">
+                        <div class="card-title">Мобильное приложение</div>
+                        <ul class="tags">
+                            <li class="tags-item">
+                                <span class="tags-label">HTML</span>
+                            </li>
+                            <li class="tags-item">
+                                <span class="tags-label">CSS</span>
+                            </li>
+                            <li class="tags-item">
+                                <span class="tags-label">JavaScript</span>
+                            </li>
+                            <li class="tags-item">
+                                <span class="tags-label">Git</span>
+                            </li>
+                            <li class="tags-item">
+                                <span class="tags-label">Vitejs</span>
+                            </li>
+                        </ul>
+                        <p class="card-text">
+                            Excepteur sint occaecat cupidatat non proident, sunt
+                            in culpa qui officia deserunt mollit anim id est
+                            laborum.
+                        </p>
+                        <div class="card-buttons">
+                            <a href="#" class="card-button"
+                                ><img
+                                    src="assets/img/icons/code.svg"
+                                    alt="code icon"
+                                    class="card-button-icon"
+                                /><span class="card-button-text">Код</span></a
+                            ><a href="#" class="card-button"
+                                ><img
+                                    src="assets/img/icons/demo.svg"
+                                    alt="demo icon"
+                                    class="card-button-icon"
+                                /><span class="card-button-text">Демо</span></a
+                            >
+                        </div>
+                    </div>
+                    <!-- /.card-text-wrapper -->
+                </div>
+                <!-- /.card -->
+                <div class="card">
+                    <img
+                        src="assets/img/portfolio/image-2.jpg"
+                        alt="Мобильное приложение"
+                        class="card-image"
+                    />
+                    <div class="card-text-wrapper">
+                        <div class="card-title">Одностраничный промо-сайт</div>
+                        <ul class="tags">
+                            <li class="tags-item">
+                                <span class="tags-label">HTML</span>
+                            </li>
+                            <li class="tags-item">
+                                <span class="tags-label">CSS</span>
+                            </li>
+                        </ul>
+                        <p class="card-text">
+                            Excepteur sint occaecat cupidatat non proident, sunt
+                            in culpa qui officia deserunt mollit anim id est
+                            laborum.
+                        </p>
+                        <div class="card-buttons">
+                            <a href="#" class="card-button"
+                                ><img
+                                    src="assets/img/icons/code.svg"
+                                    alt="code icon"
+                                    class="card-button-icon"
+                                /><span class="card-button-text">Код</span></a
+                            ><a href="#" class="card-button"
+                                ><img
+                                    src="assets/img/icons/demo.svg"
+                                    alt="demo icon"
+                                    class="card-button-icon"
+                                /><span class="card-button-text">Демо</span></a
+                            >
+                        </div>
+                    </div>
+                    <!-- /.card-text-wrapper -->
+                </div>
+                <!-- /.card -->
+            </div>
+            <!-- /.cards -->
+        </section>
+        <!-- /.portfolio -->
+        <section class="developer container" id="developer">
+            <div class="developer-photo-wrapper">
+                <img
+                    src="assets/img/anatoliy-borisov-fullstack-developer.jpg"
+                    alt="Анатолий
       Борисов фуллстек разработчик"
-          class="developer-photo"
-        />
-      </div>
-      <div class="developer-about">
-        <span class="developer-hello">Рад вас видеть</span>
-        <h2 class="developer-title">Я Анатолий Борисов</h2>
-        <p class="developer-text">
-          Я разрабатываю сайты для людей и компаний. Фокусируюсь на том, что
-          умею лучше всего: чистый код, надёжный backend, быстрый деплой. Дизайн
-          беру от проверенных дизайнеров или аккуратно воплощаю ваш макет.
-        </p>
-        <span class="motto">Код, Администрирование, Обучение</span>
-        <p class="developer-text">
-          Могу собрать страницу для вашей компании, даже если запускать её нужно
-          уже завтра. Из инструментов есть: Tilda, Laravel, Vue 3, PostgreSQL,
-          Docker, Kubernetes, HTML, CSS, JavaScript и Wordpress
-        </p>
-        <img
-          src="assets/img/sign.png"
-          alt="Подпись: Анатолий Борисов"
-          class="developer-sign"
-        />
-      </div>
-      <!-- /.dveloper-about -->
-    </section>
-    <!-- /.developer container -->
-    <section class="skills container" id="skills">
-      <h2 class="skills-title">Работаю с разными языками и инструментами</h2>
-      <ul class="tags skills-tags">
-        <li class="tags-item">
-          <a href="#" class="tags-link" data-skill="html">HTML</a>
-        </li>
-        <li class="tags-item">
-          <a href="#" class="tags-link" data-skill="css">CSS</a>
-        </li>
-        <li class="tags-item">
-          <a href="#" class="tags-link" data-skill="typescript">TypeScript</a>
-        </li>
-        <li class="tags-item">
-          <a href="#" class="tags-link" data-skill="php">PHP</a>
-        </li>
-        <li class="tags-item">
-          <a href="#" class="tags-link" data-skill="sql">SQL</a>
-        </li>
-        <li class="tags-item">
-          <a href="#" class="tags-link" data-skill="wordpress">Wordpress</a>
-        </li>
-        <li class="tags-item">
-          <a href="#" class="tags-link" data-skill="npm">npm</a>
-        </li>
-        <li class="tags-item">
-          <a href="#" class="tags-link" data-skill="vue">Vue.js</a>
-        </li>
-        <li class="tags-item">
-          <a href="#" class="tags-link" data-skill="laravel">Laravel</a>
-        </li>
-        <li class="tags-item">
-          <a href="#" class="tags-link" data-skill="postgresql">PostgreSQL</a>
-        </li>
-        <li class="tags-item">
-          <a href="#" class="tags-link" data-skill="javascript">JavaScript</a>
-        </li>
-        <li class="tags-item">
-          <a href="#" class="tags-link" data-skill="redis">Redis</a>
-        </li>
-        <li class="tags-item">
-          <a href="#" class="tags-link" data-skill="docker">Docker</a>
-        </li>
-        <li class="tags-item">
-          <a href="#" class="tags-link" data-skill="cicd">CI/CD</a>
-        </li>
-        <li class="tags-item">
-          <a href="#" class="tags-link" data-skill="kubernetes">Kubernetes</a>
-        </li>
-        <li class="tags-item">
-          <a href="#" class="tags-link" data-skill="rabbitmq">RabbitMQ</a>
-        </li>
-      </ul>
+                    class="developer-photo"
+                />
+            </div>
+            <div class="developer-about">
+                <span class="developer-hello">Рад вас видеть</span>
+                <h2 class="developer-title">Я Анатолий Борисов</h2>
+                <p class="developer-text">
+                    Я разрабатываю сайты для людей и компаний. Фокусируюсь на
+                    том, что умею лучше всего: чистый код, надёжный backend,
+                    быстрый деплой. Дизайн беру от проверенных дизайнеров или
+                    аккуратно воплощаю ваш макет.
+                </p>
+                <span class="motto">Код, Администрирование, Обучение</span>
+                <p class="developer-text">
+                    Могу собрать страницу для вашей компании, даже если
+                    запускать её нужно уже завтра. Из инструментов есть: Tilda,
+                    Laravel, Vue 3, PostgreSQL, Docker, Kubernetes, HTML, CSS,
+                    JavaScript и Wordpress
+                </p>
+                <img
+                    src="assets/img/sign.png"
+                    alt="Подпись: Анатолий Борисов"
+                    class="developer-sign"
+                />
+            </div>
+            <!-- /.dveloper-about -->
+        </section>
+        <!-- /.developer container -->
+        <section class="skills container" id="skills">
+            <h2 class="skills-title">
+                Работаю с разными языками и инструментами
+            </h2>
+            <ul class="tags skills-tags">
+                <li class="tags-item">
+                    <a href="#" class="tags-link" data-skill="html">HTML</a>
+                </li>
+                <li class="tags-item">
+                    <a href="#" class="tags-link" data-skill="css">CSS</a>
+                </li>
+                <li class="tags-item">
+                    <a href="#" class="tags-link" data-skill="typescript"
+                        >TypeScript</a
+                    >
+                </li>
+                <li class="tags-item">
+                    <a href="#" class="tags-link" data-skill="php">PHP</a>
+                </li>
+                <li class="tags-item">
+                    <a href="#" class="tags-link" data-skill="sql">SQL</a>
+                </li>
+                <li class="tags-item">
+                    <a href="#" class="tags-link" data-skill="wordpress"
+                        >Wordpress</a
+                    >
+                </li>
+                <li class="tags-item">
+                    <a href="#" class="tags-link" data-skill="npm">npm</a>
+                </li>
+                <li class="tags-item">
+                    <a href="#" class="tags-link" data-skill="vue">Vue.js</a>
+                </li>
+                <li class="tags-item">
+                    <a href="#" class="tags-link" data-skill="laravel"
+                        >Laravel</a
+                    >
+                </li>
+                <li class="tags-item">
+                    <a href="#" class="tags-link" data-skill="postgresql"
+                        >PostgreSQL</a
+                    >
+                </li>
+                <li class="tags-item">
+                    <a href="#" class="tags-link" data-skill="javascript"
+                        >JavaScript</a
+                    >
+                </li>
+                <li class="tags-item">
+                    <a href="#" class="tags-link" data-skill="redis">Redis</a>
+                </li>
+                <li class="tags-item">
+                    <a href="#" class="tags-link" data-skill="docker">Docker</a>
+                </li>
+                <li class="tags-item">
+                    <a href="#" class="tags-link" data-skill="cicd">CI/CD</a>
+                </li>
+                <li class="tags-item">
+                    <a href="#" class="tags-link" data-skill="kubernetes"
+                        >Kubernetes</a
+                    >
+                </li>
+                <li class="tags-item">
+                    <a href="#" class="tags-link" data-skill="rabbitmq"
+                        >RabbitMQ</a
+                    >
+                </li>
+            </ul>
 
-      <!-- Скрытый блок с описанием -->
-      <div class="skill-details" id="skillDetails">
-        <div class="skill-details-content">
-          <h3 class="skill-details-title" id="skillTitle"></h3>
-          <p class="skill-details-text" id="skillText"></p>
-          <button type="button" class="skill-details-btn" id="skillCloseBtn">
-            Ок
-          </button>
-        </div>
-      </div>
-    </section>
-    <!-- /.skills container -->
-    <section class="feedback form-container" id="feedback">
-      <h2 class="feedback-title">Готов обсудить проект...</h2>
-      <form
-        action="https://blog.sulfurfun.ru/api/feedback"
-        method="POST"
-        class="feedback-form"
-      >
-        <div class="input-company" aria-hidden="true">
-          <input type="text" name="company" tabindex="-1" autocomplete="off" />
-        </div>
+            <!-- Скрытый блок с описанием -->
+            <div class="skill-details" id="skillDetails">
+                <div class="skill-details-content">
+                    <h3 class="skill-details-title" id="skillTitle"></h3>
+                    <p class="skill-details-text" id="skillText"></p>
+                    <button
+                        type="button"
+                        class="skill-details-btn"
+                        id="skillCloseBtn"
+                    >
+                        Ок
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- /.skills container -->
+        <section class="feedback form-container" id="feedback">
+            <h2 class="feedback-title">Готов обсудить проект...</h2>
+            <form
+                action="https://blog.sulfurfun.ru/api/feedback"
+                method="POST"
+                class="feedback-form"
+            >
+                <div class="input-company" aria-hidden="true">
+                    <input
+                        type="text"
+                        name="company"
+                        tabindex="-1"
+                        autocomplete="off"
+                    />
+                </div>
 
-        <!-- TODO: Timestamp — заполнится через JS -->
-        <!-- <input type="hidden" name="form_started_at" value=""> -->
+                <!-- TODO: Timestamp — заполнится через JS -->
+                <!-- <input type="hidden" name="form_started_at" value=""> -->
 
-        <div class="input-group">
-          <label for="username" class="input-label">Имя</label>
-          <input
-            id="username"
-            name="username"
-            type="text"
-            class="input"
-            placeholder="Иван Иванов"
-            required
-          />
-        </div>
-        <div class="input-group">
-          <label for="email" class="input-label">Email</label>
-          <input
-            id="email"
-            name="email"
-            type="text"
-            class="input"
-            placeholder="ivanov@mail.ru"
-            required
-          />
-        </div>
-        <div class="input-group">
-          <label for="tg" class="input-label">«Телеграм»</label>
-          <input
-            id="tg"
-            name="tg"
-            type="text"
-            class="input"
-            placeholder="@ivanov"
-          />
-        </div>
+                <div class="input-group">
+                    <label for="username" class="input-label">Имя</label>
+                    <input
+                        id="username"
+                        name="username"
+                        type="text"
+                        class="input"
+                        placeholder="Иван Иванов"
+                        required
+                    />
+                </div>
+                <div class="input-group">
+                    <label for="email" class="input-label">Email</label>
+                    <input
+                        id="email"
+                        name="email"
+                        type="text"
+                        class="input"
+                        placeholder="ivanov@mail.ru"
+                        required
+                    />
+                </div>
+                <div class="input-group">
+                    <label for="tg" class="input-label">«Телеграм»</label>
+                    <input
+                        id="tg"
+                        name="tg"
+                        type="text"
+                        class="input"
+                        placeholder="@ivanov"
+                    />
+                </div>
 
-        <div class="input-group">
-          <label for="message" class="input-label">Сообщение</label>
-          <textarea
-            id="message"
-            name="message"
-            type="text"
-            class="input textarea"
-            cols="30"
-            rows="30"
-          ></textarea>
-        </div>
-        <div class="button-group">
-          <button type="submit" class="submit-button" download>
-            <img
-              src="assets/img/icons/send.svg"
-              alt="send-icon"
-              class="cv-icon"
-            />
-            <span class="cv-text">Отправить</span>
-          </button>
-        </div>
-      </form>
-    </section>
-    <!-- /.feedback -->
-    <footer class="footer container">
-      <!-- Длинное тире (которое используют в диапазонах лет) — это en dash. -->
-      <p class="footer-text">
-        © 2024&ndash;<span id="year"></span> Анатолий Борисов. Все права
-        защищены.
-      </p>
-    </footer>
-  </body>
+                <div class="input-group">
+                    <label for="message" class="input-label">Сообщение</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        type="text"
+                        class="input textarea"
+                        cols="30"
+                        rows="30"
+                    ></textarea>
+                </div>
+                <div class="button-group">
+                    <button type="submit" class="submit-button" download>
+                        <img
+                            src="assets/img/icons/send.svg"
+                            alt="send-icon"
+                            class="cv-icon"
+                        />
+                        <span class="cv-text">Отправить</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+        <!-- /.feedback -->
+        <footer class="footer container">
+            <!-- Длинное тире (которое используют в диапазонах лет) — это en dash. -->
+            <p class="footer-text">
+                © 2024&ndash;<span id="year"></span> Анатолий Борисов. Все права
+                защищены.
+            </p>
+        </footer>
+    </body>
 </html>
