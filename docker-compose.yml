@@ -51,6 +51,19 @@ services:
             - dev-landing-network
             - nginxproxyman
 
+    nginx-4:
+        image: nginx:alpine
+        container_name: electro
+        restart: unless-stopped
+        expose:
+            - "80"
+        volumes:
+            - ./public/electro.fiontech.ru:/usr/share/nginx/html:ro
+            - ./nginx/electro.fiontech.ru/default.conf:/etc/nginx/conf.d/default.conf:ro
+        networks:
+            - dev-landing-network
+            - nginxproxyman
+
 networks:
     dev-landing-network:
         driver: bridge
