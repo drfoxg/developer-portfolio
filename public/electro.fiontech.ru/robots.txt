@@ -1,0 +1,6 @@
+# robots.txt for Borisov Anatoliy portfolio
+# https://www.robotstxt.org/robotstxt.html
+
+User-agent: *
+Disallow: /
+
