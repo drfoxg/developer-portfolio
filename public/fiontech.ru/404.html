@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex, follow" />
+        <meta name="referrer" content="no-referrer" />
+        <title>Страница не найдена | Fiontech</title>
+        <link rel="icon" href="/favicon.ico" />
+        <link rel="stylesheet" href="/css/style.css?v=a5.2" />
+        <style>
+            .error-page {
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+                min-height: 100dvh;
+                background: var(--hero-background);
+                color: var(--hero-text);
+                font-family: "Fiontech Inter", Arial, sans-serif;
+            }
+            .error-header { border-bottom: 1px solid #ffffff30; padding: 22px 0; }
+            .error-main {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+                align-content: center;
+                align-items: center;
+                gap: clamp(24px, 5vw, 72px);
+                flex: 1;
+                padding-block: 52px;
+            }
+            .error-code { margin: 0 0 16px; color: var(--hero-accent); font-size: 18px; font-weight: 700; }
+            .error-title { margin: 0; font-size: clamp(36px, 5vw, 64px); line-height: 1.1; letter-spacing: -0.04em; }
+            .error-description { margin: 22px 0 32px; max-width: 440px; font-size: 18px; line-height: 1.5; color: var(--hero-muted); }
+            .error-action { min-width: 180px; }
+            .error-illustration { display: block; width: 100%; max-width: 520px; height: auto; justify-self: center; }
+            .error-page a:focus-visible { outline: 2px solid var(--hero-accent); outline-offset: 4px; }
+            @media (max-width: 768px) {
+                .error-main { grid-template-columns: 1fr; gap: 28px; padding-block: 36px; }
+                .error-header { padding: 16px 0; }
+                .error-description { margin: 18px 0 24px; font-size: 16px; }
+                .error-illustration { max-width: 360px; }
+                .error-action { min-height: 48px; }
+            }
+        </style>
+        <script defer src="/js/footer.js"></script>
+    </head>
+    <body class="error-page">
+        <header class="error-header site-shell">
+            <a class="site-brand" href="/" aria-label="Fiontech, главная">
+                <img src="/assets/img/logo.svg" width="30" height="21" alt="" />
+                <span>Fiontech</span>
+            </a>
+        </header>
+        <main class="error-main site-shell">
+            <div>
+                <p class="error-code">Ошибка 404</p>
+                <h1 class="error-title">Страница не найдена</h1>
+                <p class="error-description">Возможно, адрес изменился или в нём есть опечатка.</p>
+                <a class="hero-primary error-action" href="/">
+                    На главную
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                </a>
+            </div>
+            <img class="error-illustration" src="/assets/img/hero-gpu.svg" alt="" width="620" height="530" />
+        </main>
+        <footer class="footer">
+            <div class="footer-inner site-shell">
+                <p class="footer-text">
+                    <span>© 2024&ndash;<span id="year">2026</span> Анатолий Борисов. Все права защищены.</span>
+                    <span>г. Пенза, ул. Центральная 1В.</span>
+                    <span>+7 (964) 871-96-53</span>
+                </p>
+                <div class="privacy-links">
+                    <a href="/#cookie-settings">Настройки cookie</a>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

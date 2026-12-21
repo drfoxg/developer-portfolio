@@ -12,6 +12,7 @@ Thumbs.db
 # Design / docs
 /figma/
 /doc/all-links.md
+/.private/
 
 # Node / frontend (на будущее, если будет Vite)
 node_modules/

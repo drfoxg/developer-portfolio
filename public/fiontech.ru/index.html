@@ -7,51 +7,46 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
 
         <!-- SEO -->
-        <title>Анатолий Борисов — Full-stack разработчик</title>
-        <meta
-            name="description"
-            content="Разработка веб-приложений: PHP, Laravel, Vue, DevOps."
-        />
+        <title>Разработка сайтов и DevOps | Анатолий Борисов — Fiontech</title>
+        <meta name="description" content="Разрабатываю сайты, интернет-магазины и приложения на PHP. Настраиваю серверы, CI/CD, мониторинг и резервное копирование. Работаю удалённо." />
+        <link rel="canonical" href="https://fiontech.ru/" />
 
         <!-- Open Graph -->
-        <meta
-            property="og:title"
-            content="Анатолий Борисов — Full-stack разработка"
-        />
-        <meta
-            property="og:description"
-            content="PHP, Laravel, Vue, DevOps. Создание и поддержка веб-приложений."
-        />
+        <meta property="og:title" content="Разработка сайтов и DevOps | Анатолий Борисов — Fiontech" />
+        <meta property="og:description" content="Разрабатываю сайты, интернет-магазины и приложения на PHP. Настраиваю серверы, CI/CD, мониторинг и резервное копирование. Работаю удалённо." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://fiontech.ru" />
-        <meta property="og:image" content="assets/img/og-fiontech.jpg" />
+        <meta property="og:site_name" content="Fiontech" />
+        <meta property="og:locale" content="ru_RU" />
+        <meta property="og:url" content="https://fiontech.ru/" />
+        <meta property="og:image" content="https://fiontech.ru/assets/img/og-fiontech-a5-1.jpg" />
+        <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Fiontech. Разработка сайтов и DevOps. Анатолий Борисов. Разработка · Инфраструктура · Поддержка. Справа изображён сервер." />
+
+        <!-- Social preview -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Разработка сайтов и DevOps | Анатолий Борисов — Fiontech" />
+        <meta name="twitter:description" content="Разрабатываю сайты, интернет-магазины и приложения на PHP. Настраиваю серверы, CI/CD, мониторинг и резервное копирование. Работаю удалённо." />
+        <meta name="twitter:image" content="https://fiontech.ru/assets/img/og-fiontech-a5-1.jpg" />
+        <meta name="twitter:image:alt" content="Fiontech. Разработка сайтов и DevOps. Анатолий Борисов. Разработка · Инфраструктура · Поддержка. Справа изображён сервер." />
 
         <!-- Favicon -->
         <link rel="icon" href="/favicon.ico" />
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-            rel="stylesheet"
-        />
-
         <!-- CSS -->
-        <link rel="stylesheet" href="css/style.css" />
+        <link rel="stylesheet" href="css/style.css?v=a5.2" />
 
+        <meta name="referrer" content="no-referrer" />
+        <script defer src="js/privacy.js?v=a4.4"></script>
         <!-- Основной JS -->
-        <script defer src="js/main.js"></script>
+        <script defer src="js/main.js?v=a4.4"></script>
 
         <!-- Доп. модули -->
-        <script defer src="js/skills.js"></script>
+        <script defer src="js/skills.js?v=a4.2"></script>
         <script defer src="js/footer.js"></script>
 
-        <!-- Schema.org (JSON-LD) — это не JS-логика. -->
-        <!-- Её НЕ нужно выносить в .js файл. -->
-        <!-- Google не гарантирует обработку JSON-LD, подгруженного через defer/async из внешнего JS. -->
+        <!-- Schema.org -->
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -60,449 +55,597 @@
                         "@type": "Person",
                         "@id": "https://fiontech.ru/#person",
                         "name": "Анатолий Борисов",
-                        "jobTitle": "Full-stack разработчик",
-                        "url": "https://fiontech.ru",
-                        "sameAs": [
-                            "https://github.com/drfoxg",
-                            "https://linkedin.com/in/username"
-                        ],
+                        "jobTitle": "PHP-разработчик и системный администратор",
+                        "url": "https://fiontech.ru/",
+                        "image": "https://fiontech.ru/assets/img/anatoliy-borisov-fullstack-developer.jpg",
                         "knowsAbout": [
                             "PHP",
                             "Laravel",
-                            "Vue.js",
-                            "REST API",
+                            "DevOps",
                             "Docker",
-                            "MySQL",
-                            "PostgreSQL"
+                            "CI/CD",
+                            "Мониторинг",
+                            "Резервное копирование"
                         ]
                     },
                     {
                         "@type": "WebSite",
                         "@id": "https://fiontech.ru/#website",
-                        "url": "https://fiontech.ru",
-                        "name": "Fiontech — Full-stack разработка",
+                        "url": "https://fiontech.ru/",
+                        "name": "Fiontech",
+                        "inLanguage": "ru",
                         "publisher": {
+                            "@id": "https://fiontech.ru/#person"
+                        }
+                    },
+                    {
+                        "@type": "WebPage",
+                        "@id": "https://fiontech.ru/#webpage",
+                        "url": "https://fiontech.ru/",
+                        "name": "Разработка сайтов и DevOps | Анатолий Борисов — Fiontech",
+                        "description": "Разрабатываю сайты, интернет-магазины и приложения на PHP. Настраиваю серверы, CI/CD, мониторинг и резервное копирование. Работаю удалённо.",
+                        "inLanguage": "ru",
+                        "isPartOf": {
+                            "@id": "https://fiontech.ru/#website"
+                        },
+                        "mainEntity": {
+                            "@id": "https://fiontech.ru/#person"
+                        },
+                        "about": [
+                            {
+                                "@id": "https://fiontech.ru/#service-devops"
+                            },
+                            {
+                                "@id": "https://fiontech.ru/#service-backend"
+                            },
+                            {
+                                "@id": "https://fiontech.ru/#service-store"
+                            },
+                            {
+                                "@id": "https://fiontech.ru/#service-website"
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "Service",
+                        "@id": "https://fiontech.ru/#service-devops",
+                        "name": "Серверы и DevOps",
+                        "description": "Настрою выпуск обновлений и уведомления о сбоях. Проверю на отдельном сервере, можно ли восстановить сайт из резервной копии.",
+                        "provider": {
                             "@id": "https://fiontech.ru/#person"
                         }
                     },
                     {
                         "@type": "Service",
                         "@id": "https://fiontech.ru/#service-backend",
-                        "name": "Backend-разработка",
+                        "name": "Backend на PHP",
+                        "description": "Доработаю приложение на PHP, подключу внешний сервис через API или сделаю панель для сотрудников.",
                         "provider": {
                             "@id": "https://fiontech.ru/#person"
-                        },
-                        "areaServed": "Worldwide",
-                        "serviceType": "Web Development",
-                        "description": "Разработка и поддержка backend-приложений на PHP, Laravel, REST API."
+                        }
+                    },
+                    {
+                        "@type": "Service",
+                        "@id": "https://fiontech.ru/#service-store",
+                        "name": "Интернет-магазины",
+                        "description": "Разработаю магазин или доработаю отдельный шаг покупки, например корзину или оформление заказа.",
+                        "provider": {
+                            "@id": "https://fiontech.ru/#person"
+                        }
+                    },
+                    {
+                        "@type": "Service",
+                        "@id": "https://fiontech.ru/#service-website",
+                        "name": "Лендинги и сайты",
+                        "description": "Сделаю страницу, где посетитель увидит ваши работы и сможет оставить заявку. Адаптирую существующий сайт для телефона.",
+                        "provider": {
+                            "@id": "https://fiontech.ru/#person"
+                        }
                     }
                 ]
             }
         </script>
 
-        <!-- Аналитика (async!) -->
-        <!-- Яндекс.Метрика или Google Analytics здесь -->
     </head>
     <body>
-        <div class="navbar container">
-            <img src="assets/img/logo.svg" alt="Логотип" class="navbar-logo" />
-            <nav class="navigation">
-                <ul class="nav-list">
-                    <li class="nav-item">
-                        <a href="#main" class="nav-link active">Главная</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#portfolio" class="nav-link">Проекты</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#developer" class="nav-link">Обо мне</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#feedback" class="nav-link">Связаться</a>
-                    </li>
-                </ul>
-            </nav>
-        </div>
-        <!-- ./navbar -->
-        <header class="header container" id="main">
-            <div class="header-photo">
-                <img
-                    src="assets/img/memoji.png"
-                    alt="Анатолий Борисов"
-                    class="header-photo-image"
-                />
-            </div>
-            <!-- /.header-photo -->
-            <div class="header-text">
-                <strong class="header-strong">Привет 👋</strong>
-                <h1 class="header-heading">
-                    <span class="header-primary"
-                        >Я Full-stack разработчик и DevOps</span
-                    ><br />
-                    Меня зовут Анатолий Борисов и я делаю сайты для людей и
-                    компаний
-                </h1>
-                <div class="header-links">
-                    <ul class="social-list">
-                        <li class="social-items">
-                            <a href="" class="social-link"
-                                ><img
-                                    src="assets/img/icons/linkedin.svg"
-                                    alt="linkedin"
-                                    class="social-logo"
-                            /></a>
-                        </li>
-                        <li class="social-items">
-                            <a href="" class="social-link"
-                                ><img
-                                    src="assets/img/icons/twitter.svg"
-                                    alt="twitter"
-                                    class="social-logo"
-                            /></a>
-                        </li>
-                        <li class="social-items">
-                            <a href="" class="social-link"
-                                ><img
-                                    src="assets/img/icons/github.svg"
-                                    alt="github"
-                                    class="social-logo"
-                            /></a>
-                        </li>
-                        <li class="social-items">
-                            <a href="" class="social-link"
-                                ><img
-                                    src="assets/img/icons/stackoverflow.svg"
-                                    alt="stackoverflow"
-                                    class="social-logo"
-                            /></a>
-                        </li>
-                        <li class="social-items">
-                            <a href="" class="social-link"
-                                ><img
-                                    src="assets/img/icons/youtube.svg"
-                                    alt="youtube"
-                                    class="social-logo"
-                            /></a>
-                        </li>
-                    </ul>
-                    <a
-                        href="/assets/docs/cv.pdf"
-                        class="cv-download"
-                        download
-                        target="_blank"
-                        rel="noopener"
-                    >
-                        <img
-                            src="assets/img/icons/download.svg"
-                            alt="download-icon"
-                            class="cv-icon"
-                        />
-                        <span class="cv-text">Скачать резюме</span>
+        <header class="site-header" id="main">
+            <div class="site-shell">
+                <div class="site-navbar">
+                    <a href="#main" class="site-brand">
+                        <img src="assets/img/logo.svg" alt="" width="30" height="21" />
+                        <span>Fiontech</span>
                     </a>
+                    <button
+                        class="menu-toggle"
+                        type="button"
+                        aria-label="Меню"
+                        aria-expanded="false"
+                        aria-controls="site-navigation"
+                    >
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M2 8h20M2 16h20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                        </svg>
+                    </button>
+                    <nav class="site-navigation" id="site-navigation" aria-label="Основное меню">
+                        <ul class="nav-list">
+                            <li><a href="#services" class="nav-link">Услуги</a></li>
+                            <li><a href="#portfolio" class="nav-link">Проекты</a></li>
+                            <li><a href="#feedback" class="nav-link">Контакты</a></li>
+                        </ul>
+                        <a href="mailto:fiontech.ru@yandex.ru" class="menu-contact menu-mail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg> Написать на почту</a>
+                        <a href="https://t.me/drfoxg" class="menu-contact" aria-label="Связаться в Telegram" target="_blank" rel="noopener" aria-describedby="external-new-tab-note">
+                            Связаться <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.2 2.8 10.5c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .8-.3 1.1-.6l2.6-2.6 5.4 4c1 .5 1.7.2 1.9-1l3.1-14.7c.3-1.4-.5-2-1.3-1.7ZM8.1 13.1 19.6 6c.5-.3 1-.1.6.2l-9.5 8.6-.4 3.4-2.2-5.1Z"/></svg>
+                        </a>
+                    </nav>
+                    <div class="header-actions">
+                        <a href="mailto:fiontech.ru@yandex.ru" class="header-contact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg> Написать на почту</a>
+                        <a href="https://t.me/drfoxg" class="header-contact" aria-label="Связаться в Telegram" target="_blank" rel="noopener" aria-describedby="external-new-tab-note">
+                            Связаться
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.2 2.8 10.5c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .8-.3 1.1-.6l2.6-2.6 5.4 4c1 .5 1.7.2 1.9-1l3.1-14.7c.3-1.4-.5-2-1.3-1.7ZM8.1 13.1 19.6 6c.5-.3 1-.1.6.2l-9.5 8.6-.4 3.4-2.2-5.1Z"/></svg>
+                        </a>
+                    </div>
                 </div>
-                <!-- /.links -->
+
+                <div class="hero">
+                    <div class="hero-copy">
+                        <div class="hero-author">
+                            <span class="hero-avatar">
+                                <img src="assets/img/anatoliy-borisov-fullstack-developer.jpg" alt="" width="42" height="42" />
+                            </span>
+                            <span>Анатолий Борисов</span>
+                            <span class="hero-author-divider" aria-hidden="true">/</span>
+                            <span>DevOps и PHP</span>
+                        </div>
+                        <h1 class="hero-title">
+                            <span>Разрабатываю</span>
+                            <span>веб-приложения</span>
+                            <span>и настраиваю их</span>
+                            <span class="hero-title-accent">работу на сервере</span>
+                        </h1>
+                        <p class="hero-description">
+                            Помогу запустить сайт, доработать сервис на PHP или
+                            настроить доставку обновлений и мониторинг.
+                        </p>
+                        <div class="hero-actions">
+                            <div class="hero-primary-group">
+                                <a href="https://t.me/drfoxg" class="hero-primary" aria-label="Записаться на консультацию в Telegram" aria-describedby="hero-consultation-note external-new-tab-note" target="_blank" rel="noopener">
+                                    Записаться на консультацию
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.2 2.8 10.5c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .8-.3 1.1-.6l2.6-2.6 5.4 4c1 .5 1.7.2 1.9-1l3.1-14.7c.3-1.4-.5-2-1.3-1.7ZM8.1 13.1 19.6 6c.5-.3 1-.1.6.2l-9.5 8.6-.4 3.4-2.2-5.1Z"/></svg>
+                                </a>
+                                <p class="hero-consultation-note" id="hero-consultation-note">Подскажу, с чего начать и какие есть варианты реализации.</p>
+                            </div>
+                            <a href="#portfolio" class="hero-secondary">
+                                Посмотреть работы
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M12 3v17m-7-7 7 7 7-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <img class="hero-illustration" src="assets/img/hero-gpu.svg" alt="" width="620" height="530" />
+                </div>
             </div>
-            <!-- /.header-text -->
         </header>
-        <!-- /.header -->
-        <section class="portfolio container" id="portfolio">
-            <h2 class="section-heading">Мои последние проекты</h2>
-            <p class="section-subtitle">Подборка работ за 2024–2026 годы</p>
-            <div class="cards">
-                <div class="card">
-                    <img
-                        src="assets/img/portfolio/image-1.jpg"
-                        alt="Мобильное приложение"
-                        class="card-image"
-                    />
-                    <div class="card-text-wrapper">
-                        <div class="card-title">Мобильное приложение</div>
-                        <ul class="tags">
-                            <li class="tags-item">
-                                <span class="tags-label">HTML</span>
-                            </li>
-                            <li class="tags-item">
-                                <span class="tags-label">CSS</span>
-                            </li>
-                            <li class="tags-item">
-                                <span class="tags-label">JavaScript</span>
-                            </li>
-                            <li class="tags-item">
-                                <span class="tags-label">Git</span>
-                            </li>
-                            <li class="tags-item">
-                                <span class="tags-label">Vitejs</span>
-                            </li>
-                        </ul>
-                        <p class="card-text">
-                            Excepteur sint occaecat cupidatat non proident, sunt
-                            in culpa qui officia deserunt mollit anim id est
-                            laborum.
-                        </p>
-                        <div class="card-buttons">
-                            <a href="#" class="card-button"
-                                ><img
-                                    src="assets/img/icons/code.svg"
-                                    alt="code icon"
-                                    class="card-button-icon"
-                                /><span class="card-button-text">Код</span></a
-                            ><a href="#" class="card-button"
-                                ><img
-                                    src="assets/img/icons/demo.svg"
-                                    alt="demo icon"
-                                    class="card-button-icon"
-                                /><span class="card-button-text">Демо</span></a
-                            >
-                        </div>
-                    </div>
-                    <!-- /.card-text-wrapper -->
-                </div>
-                <!-- /.card -->
-                <div class="card">
-                    <img
-                        src="assets/img/portfolio/image-2.jpg"
-                        alt="Мобильное приложение"
-                        class="card-image"
-                    />
-                    <div class="card-text-wrapper">
-                        <div class="card-title">Одностраничный промо-сайт</div>
-                        <ul class="tags">
-                            <li class="tags-item">
-                                <span class="tags-label">HTML</span>
-                            </li>
-                            <li class="tags-item">
-                                <span class="tags-label">CSS</span>
-                            </li>
-                        </ul>
-                        <p class="card-text">
-                            Excepteur sint occaecat cupidatat non proident, sunt
-                            in culpa qui officia deserunt mollit anim id est
-                            laborum.
-                        </p>
-                        <div class="card-buttons">
-                            <a href="#" class="card-button"
-                                ><img
-                                    src="assets/img/icons/code.svg"
-                                    alt="code icon"
-                                    class="card-button-icon"
-                                /><span class="card-button-text">Код</span></a
-                            ><a href="#" class="card-button"
-                                ><img
-                                    src="assets/img/icons/demo.svg"
-                                    alt="demo icon"
-                                    class="card-button-icon"
-                                /><span class="card-button-text">Демо</span></a
-                            >
-                        </div>
-                    </div>
-                    <!-- /.card-text-wrapper -->
-                </div>
-                <!-- /.card -->
+        <main>
+        <section class="services site-shell" id="services">
+            <h2>С какими задачами можно обратиться</h2>
+            <div class="services-grid">
+                <article class="service-card">
+                    <svg class="service-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="1.5"/><rect x="2" y="14" width="20" height="7" rx="1.5"/><path d="M6 6.5h2m-2 11h2"/></svg>
+                    <h3>Серверы и DevOps</h3>
+                    <p>Настрою выпуск обновлений и уведомления о сбоях. Проверю на отдельном сервере, можно ли восстановить сайт из резервной копии.</p>
+                    <a href="https://t.me/drfoxg" class="service-link" aria-label="Обсудить инфраструктуру в Telegram" target="_blank" rel="noopener" aria-describedby="external-new-tab-note">
+                        Обсудить инфраструктуру <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.2 2.8 10.5c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .8-.3 1.1-.6l2.6-2.6 5.4 4c1 .5 1.7.2 1.9-1l3.1-14.7c.3-1.4-.5-2-1.3-1.7ZM8.1 13.1 19.6 6c.5-.3 1-.1.6.2l-9.5 8.6-.4 3.4-2.2-5.1Z"/></svg>
+                    </a>
+                </article>
+                <article class="service-card">
+                    <svg class="service-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 5-6 7 6 7m10-14 6 7-6 7M14.5 2l-5 20"/></svg>
+                    <h3>Backend на PHP</h3>
+                    <p>Доработаю приложение на PHP, подключу внешний сервис через API или сделаю панель для сотрудников.</p>
+                    <a href="https://t.me/drfoxg" class="service-link" aria-label="Обсудить доработку в Telegram" target="_blank" rel="noopener" aria-describedby="external-new-tab-note">
+                        Обсудить доработку <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.2 2.8 10.5c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .8-.3 1.1-.6l2.6-2.6 5.4 4c1 .5 1.7.2 1.9-1l3.1-14.7c.3-1.4-.5-2-1.3-1.7ZM8.1 13.1 19.6 6c.5-.3 1-.1.6.2l-9.5 8.6-.4 3.4-2.2-5.1Z"/></svg>
+                    </a>
+                </article>
+                <article class="service-card">
+                    <svg class="service-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18l1 15H2L3 7Zm5 3V5a4 4 0 0 1 8 0v5"/></svg>
+                    <h3>Интернет-магазины</h3>
+                    <p>Разработаю магазин или доработаю отдельный шаг покупки, например корзину или оформление заказа.</p>
+                    <a href="https://t.me/drfoxg" class="service-link" aria-label="Обсудить магазин в Telegram" target="_blank" rel="noopener" aria-describedby="external-new-tab-note">
+                        Обсудить магазин <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.2 2.8 10.5c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .8-.3 1.1-.6l2.6-2.6 5.4 4c1 .5 1.7.2 1.9-1l3.1-14.7c.3-1.4-.5-2-1.3-1.7ZM8.1 13.1 19.6 6c.5-.3 1-.1.6.2l-9.5 8.6-.4 3.4-2.2-5.1Z"/></svg>
+                    </a>
+                </article>
+                <article class="service-card">
+                    <svg class="service-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20M6 6h.1M9 6h.1M6 13h8m-8 4h12"/></svg>
+                    <h3>Лендинги и сайты</h3>
+                    <p>Сделаю страницу, где посетитель увидит ваши работы и сможет оставить заявку. Адаптирую существующий сайт для телефона.</p>
+                    <a href="https://t.me/drfoxg" class="service-link" aria-label="Обсудить сайт в Telegram" target="_blank" rel="noopener" aria-describedby="external-new-tab-note">
+                        Обсудить сайт <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.2 2.8 10.5c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .8-.3 1.1-.6l2.6-2.6 5.4 4c1 .5 1.7.2 1.9-1l3.1-14.7c.3-1.4-.5-2-1.3-1.7ZM8.1 13.1 19.6 6c.5-.3 1-.1.6.2l-9.5 8.6-.4 3.4-2.2-5.1Z"/></svg>
+                    </a>
+                </article>
             </div>
-            <!-- /.cards -->
+        </section>
+        <section class="featured-projects" id="portfolio" aria-labelledby="featured-projects-title">
+            <div class="site-shell">
+                <h2 id="featured-projects-title">Избранные проекты</h2>
+                <section class="project-group" aria-labelledby="projects-ai-title">
+                    <h3 id="projects-ai-title">AI-инфраструктура</h3>
+                    <article class="project-row" id="gpu-model-serving" tabindex="-1">
+                        <p class="project-context">Тестовое задание · vLLM</p>
+                        <h4>Три модели на одной видеокарте</h4>
+                        <div class="project-detail">
+                            <p class="project-description">На одной RTX 3090 Ti запустил три сервиса для генерации текста, преобразования текста в векторы и ранжирования документов. По очереди перезапустил каждый сервис и проверил его ответы на тестовые запросы.</p>
+                            <a class="project-link" href="https://github.com/fiontech-ru/devops-cases/blob/main/mlops/README.md" target="_blank" rel="noopener" aria-describedby="external-new-tab-note">
+                                Читать кейс на GitHub <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                            </a>
+                        </div>
+                    </article>
+                </section>
+                <section class="project-group" aria-labelledby="projects-devops-title">
+                    <h3 id="projects-devops-title">DevOps</h3>
+                    <article class="project-row" id="gitlab-cicd" tabindex="-1">
+                        <p class="project-context">Учебный стенд · GitLab CI/CD</p>
+                        <h4>Сборка и проверка Docker-образов</h4>
+                        <div class="project-detail">
+                            <p class="project-description">Настроил сборку Docker-образа в GitLab, проверку запуска приложения и сканирование образа с помощью Trivy. Для имитации развёртывания добавил отдельную задачу с ручным запуском.</p>
+                            <a class="project-link" href="https://gitlab.com/drfoxg-devops-15/module-08" target="_blank" rel="noopener" aria-describedby="external-new-tab-note">
+                                Сборка и тесты в GitLab <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="project-row" id="observability-stack" tabindex="-1">
+                        <p class="project-context">Учебный стенд · Prometheus и Alertmanager</p>
+                        <h4>Уведомления о сбое и восстановлении</h4>
+                        <div class="project-detail">
+                            <p class="project-description">Настроил мониторинг двух сервисов. Остановил один из них и получил уведомление о сбое. После запуска убедился, что пришло сообщение о восстановлении.</p>
+                            <a class="project-link" href="https://gitlab.com/drfoxg-devops-15/module-07" target="_blank" rel="noopener" aria-describedby="external-new-tab-note">
+                                Мониторинг в GitLab <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                            </a>
+                        </div>
+                    </article>
+                </section>
+                <section class="project-group" aria-labelledby="projects-development-title">
+                    <h3 id="projects-development-title">Разработка</h3>
+                    <article class="project-row" id="laravel-tilda-backoffice" tabindex="-1">
+                        <p class="project-context">Бэк-офис · Laravel и Tilda</p>
+                        <h4>Управление каталогом электронных компонентов</h4>
+                        <div class="project-detail">
+                            <p class="project-description">Разработал панель с разграничением доступа по ролям. Сотрудники могли вести справочники поставщиков и производителей, обновлять складские позиции, загружать прайс-лист из Excel и выгружать его обратно. В виджете на Tilda посетители могли искать и фильтровать позиции.</p>
+                            <a class="project-link" href="https://ms-el.sulfurfun.ru/" aria-describedby="project-catalog-note external-new-tab-note" target="_blank" rel="noopener">
+                                Открыть каталог <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                            </a>
+                            <p class="project-link-note" id="project-catalog-note">Гостевой просмотр без редактирования</p>
+                        </div>
+                    </article>
+                    <article class="project-row" id="store-existing" tabindex="-1">
+                        <p class="project-context">Интернет-магазин · PrestaShop</p>
+                        <h4>Интернет-магазин бескаркасной мебели</h4>
+                        <div class="project-detail">
+                            <p class="project-description">Выбрал и настроил PrestaShop и платную тему. Собрал каталог с карточками товаров, настроил корзину и оформление заказа. Подключил онлайн-оплату через Яндекс.Кассу, написал описания товаров и настроил отслеживание конверсий в Яндекс Метрике.</p>
+                            <a class="project-link" href="https://relaxeps.fiontech.ru/" target="_blank" rel="noopener" aria-describedby="external-new-tab-note">
+                                Открыть магазин <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="project-row" id="landing-existing" tabindex="-1">
+                        <p class="project-context">Лендинг · PHP и Битрикс24</p>
+                        <h4>Лендинг автоматического теплового пункта DevLink-H500</h4>
+                        <div class="project-detail">
+                            <p class="project-description">Продумал предложение для покупателей, структуру страницы и блок калькулятора. Написал тексты, сверстал макет дизайнера и запустил сайт на сервере. Для заявок сделал обработчик на PHP с отправкой писем и подключил открытую линию Битрикс24.</p>
+                            <a class="project-link" href="https://h500.fiontech.ru/" target="_blank" rel="noopener" aria-describedby="external-new-tab-note">
+                                Открыть лендинг <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                            </a>
+                        </div>
+                    </article>
+                </section>
+            </div>
         </section>
         <!-- /.portfolio -->
         <section class="developer container" id="developer">
-            <div class="developer-photo-wrapper">
-                <img
-                    src="assets/img/anatoliy-borisov-fullstack-developer.jpg"
-                    alt="Анатолий
-      Борисов фуллстек разработчик"
-                    class="developer-photo"
-                />
-            </div>
+            <img
+                src="assets/img/anatoliy-borisov-fullstack-developer.jpg"
+                alt="Анатолий Борисов выступает с микрофоном"
+                class="developer-photo"
+                width="978"
+                height="1467"
+                loading="lazy"
+            />
             <div class="developer-about">
-                <span class="developer-hello">Рад вас видеть</span>
-                <h2 class="developer-title">Я Анатолий Борисов</h2>
+                <h2 class="developer-title">Анатолий Борисов</h2>
+                <a href="/assets/docs/cv.pdf" class="cv-download" download>
+                    Скачать резюме · PDF
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 3v17m-7-7 7 7 7-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </a>
                 <p class="developer-text">
-                    Я разрабатываю сайты для людей и компаний. Фокусируюсь на
-                    том, что умею лучше всего: чистый код, надёжный backend,
-                    быстрый деплой. Дизайн беру от проверенных дизайнеров или
-                    аккуратно воплощаю ваш макет.
+                    Я начинал с разработки программного обеспечения.
+                    Представлял разработки компании на выставках, а позже
+                    занялся веб-разработкой на PHP. Работал над лендингами и
+                    интернет-магазином, сделал на Laravel бэк-офис для сайта на Tilda.
                 </p>
-                <span class="motto">Код, Администрирование, Обучение</span>
                 <p class="developer-text">
-                    Могу собрать страницу для вашей компании, даже если
-                    запускать её нужно уже завтра. Из инструментов есть: Tilda,
-                    Laravel, Vue 3, PostgreSQL, Docker, Kubernetes, HTML, CSS,
-                    JavaScript и Wordpress
+                    Сейчас совмещаю разработку с системным администрированием.
+                    Настраиваю сборку и развёртывание приложений, мониторинг и
+                    запуск языковых моделей на GPU. Fiontech веду сам.
                 </p>
                 <img
                     src="assets/img/sign.png"
-                    alt="Подпись: Анатолий Борисов"
+                    alt=""
                     class="developer-sign"
+                    width="434"
+                    height="350"
+                    loading="lazy"
                 />
             </div>
-            <!-- /.dveloper-about -->
         </section>
         <!-- /.developer container -->
-        <section class="skills container" id="skills">
+        <section class="skills site-shell" id="skills">
             <h2 class="skills-title">
                 Работаю с разными языками и инструментами
             </h2>
-            <ul class="tags skills-tags">
-                <li class="tags-item">
-                    <a href="#" class="tags-link" data-skill="html">HTML</a>
-                </li>
-                <li class="tags-item">
-                    <a href="#" class="tags-link" data-skill="css">CSS</a>
-                </li>
-                <li class="tags-item">
-                    <a href="#" class="tags-link" data-skill="typescript"
-                        >TypeScript</a
-                    >
-                </li>
-                <li class="tags-item">
-                    <a href="#" class="tags-link" data-skill="php">PHP</a>
-                </li>
-                <li class="tags-item">
-                    <a href="#" class="tags-link" data-skill="sql">SQL</a>
-                </li>
-                <li class="tags-item">
-                    <a href="#" class="tags-link" data-skill="wordpress"
-                        >Wordpress</a
-                    >
-                </li>
-                <li class="tags-item">
-                    <a href="#" class="tags-link" data-skill="npm">npm</a>
-                </li>
-                <li class="tags-item">
-                    <a href="#" class="tags-link" data-skill="vue">Vue.js</a>
-                </li>
-                <li class="tags-item">
-                    <a href="#" class="tags-link" data-skill="laravel"
-                        >Laravel</a
-                    >
-                </li>
-                <li class="tags-item">
-                    <a href="#" class="tags-link" data-skill="postgresql"
-                        >PostgreSQL</a
-                    >
-                </li>
-                <li class="tags-item">
-                    <a href="#" class="tags-link" data-skill="javascript"
-                        >JavaScript</a
-                    >
-                </li>
-                <li class="tags-item">
-                    <a href="#" class="tags-link" data-skill="redis">Redis</a>
-                </li>
-                <li class="tags-item">
-                    <a href="#" class="tags-link" data-skill="docker">Docker</a>
-                </li>
-                <li class="tags-item">
-                    <a href="#" class="tags-link" data-skill="cicd">CI/CD</a>
-                </li>
-                <li class="tags-item">
-                    <a href="#" class="tags-link" data-skill="kubernetes"
-                        >Kubernetes</a
-                    >
-                </li>
-                <li class="tags-item">
-                    <a href="#" class="tags-link" data-skill="rabbitmq"
-                        >RabbitMQ</a
-                    >
-                </li>
-            </ul>
+            <p class="skills-hint" id="skillsHint" hidden>Нажмите на технологию, чтобы узнать подробности</p>
+            <div class="skill-group">
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg>
+                    AI-инфраструктура
+                </h3>
+                <div class="skill-buttons">
+                    <button type="button" class="skill-button" data-skill="vllm" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>vLLM</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="nvidia-gpu" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>NVIDIA GPU</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="pytorch" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>PyTorch</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="kvm" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>KVM</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="ansible" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>Ansible</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+            <div class="skill-group">
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="7" rx="1.5"/><rect x="2" y="14" width="20" height="7" rx="1.5"/><path d="M6 7.5h2m-2 10h2"/></svg>
+                    DevOps
+                </h3>
+                <div class="skill-buttons">
+                    <button type="button" class="skill-button" data-skill="docker" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>Docker</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="docker-compose" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>Docker Compose</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="cicd" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>CI/CD</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="gitlab-cicd" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>GitLab CI/CD</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="gitlab-runner" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>GitLab Runner</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="trivy" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>Trivy</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="prometheus" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>Prometheus</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="grafana" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>Grafana</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="alertmanager" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>Alertmanager</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="loki" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>Loki</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="kubernetes" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>Kubernetes</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+            <div class="skill-group">
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 5-6 7 6 7m10-14 6 7-6 7M14.5 2l-5 20"/></svg>
+                    Разработка
+                </h3>
+                <div class="skill-buttons">
+                    <button type="button" class="skill-button" data-skill="php" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>PHP</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="laravel" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>Laravel</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="sql" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>SQL</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="ms-sql" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>MS SQL</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="postgresql" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>PostgreSQL</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="redis" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>Redis</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="rabbitmq" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>RabbitMQ</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="javascript" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>JavaScript</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="typescript" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>TypeScript</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="vue" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>Vue.js</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="jquery" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>jQuery</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="html" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>HTML</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="css" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>CSS</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="npm" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>npm</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="wordpress" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>Wordpress</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="prestashop" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>PrestaShop</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="tilda" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>Tilda</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="bitrix24" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>Битрикс24</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="yandex-metrika" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>Яндекс Метрика</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="skill-button" data-skill="yandex-kassa" aria-expanded="false" aria-controls="skillDetails" disabled>
+                        <span>Яндекс.Касса</span><span class="skill-sign" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
 
-            <!-- Скрытый блок с описанием -->
-            <div class="skill-details" id="skillDetails">
+            <div class="skill-details" id="skillDetails" role="region" aria-labelledby="skillTitle" hidden>
                 <div class="skill-details-content">
-                    <h3 class="skill-details-title" id="skillTitle"></h3>
+                    <h3 class="skill-details-title" id="skillTitle" tabindex="-1"></h3>
                     <p class="skill-details-text" id="skillText"></p>
+                    <div class="skill-projects" id="skillProjects" hidden>
+                        <p class="skill-projects-label" id="skillProjectsLabel"></p>
+                        <ul id="skillProjectLinks"></ul>
+                    </div>
                     <button
                         type="button"
                         class="skill-details-btn"
                         id="skillCloseBtn"
                     >
-                        Ок
+                        Свернуть
                     </button>
                 </div>
             </div>
         </section>
-        <!-- /.skills container -->
-        <section class="feedback form-container" id="feedback">
-            <h2 class="feedback-title">Готов обсудить проект...</h2>
-            <form
-                action="https://blog.sulfurfun.ru/api/feedback"
-                method="POST"
-                class="feedback-form"
-            >
-                <div class="input-company" aria-hidden="true">
-                    <input
-                        type="text"
-                        name="company"
-                        tabindex="-1"
-                        autocomplete="off"
-                    />
+        <!-- /.skills -->
+        <section class="feedback contact-section" id="feedback" aria-labelledby="feedback-title">
+            <div class="contact-content site-shell">
+                <div class="contact-intro">
+                    <h2 id="feedback-title">Обсудим вашу задачу?</h2>
+                    <p class="contact-lead">Коротко расскажите, что нужно сделать. Я свяжусь с вами удобным для вас способом.</p>
+                    <div class="contact-direct">
+                        <a class="contact-link" href="https://t.me/drfoxg" target="_blank" rel="noopener" aria-describedby="external-new-tab-note">
+                    Написать в Telegram <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.2 2.8 10.5c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .8-.3 1.1-.6l2.6-2.6 5.4 4c1 .5 1.7.2 1.9-1l3.1-14.7c.3-1.4-.5-2-1.3-1.7ZM8.1 13.1 19.6 6c.5-.3 1-.1.6.2l-9.5 8.6-.4 3.4-2.2-5.1Z"/></svg>
+                </a>
+                        <span class="contact-handle">@drfoxg</span>
+                    </div>
                 </div>
-
-                <!-- TODO: Timestamp — заполнится через JS -->
-                <!-- <input type="hidden" name="form_started_at" value=""> -->
-
-                <div class="input-group">
-                    <label for="username" class="input-label">Имя</label>
-                    <input
-                        id="username"
-                        name="username"
-                        type="text"
-                        class="input"
-                        placeholder="Иван Иванов"
-                        required
-                    />
+                <div class="form-container">
+                    <noscript><p class="feedback-status">Для отправки формы включите JavaScript или воспользуйтесь Telegram и почтой в шапке.</p></noscript>
+                    <form id="feedback-form" action="/api/v2/contact-request" method="POST" class="feedback-form" novalidate hidden>
+                        <fieldset id="feedback-fields" disabled>
+                            <fieldset class="contact-methods" aria-describedby="contact_method-error">
+                                <legend>Выберите удобный способ связи</legend>
+                                <div class="contact-choices">
+                                    <label><input type="radio" name="contact_method" value="call" required><span>Звонок</span></label>
+                                    <label><input type="radio" name="contact_method" value="telegram" checked><span>Telegram</span></label>
+                                    <label><input type="radio" name="contact_method" value="max"><span>MAX</span></label>
+                                </div>
+                                <p class="field-error" id="contact_method-error" hidden></p>
+                            </fieldset>
+                            <div class="feedback-pair">
+                                <div class="input-group">
+                                    <label for="username">Ваше имя</label>
+                                    <input id="username" name="username" type="text" autocomplete="name" maxlength="100" placeholder="Как к вам обращаться?" required aria-describedby="username-error">
+                                    <p class="field-error" id="username-error" hidden></p>
+                                </div>
+                                <div class="input-group" data-contact="call" hidden>
+                                    <label for="call-phone">Номер телефона</label>
+                                    <input id="call-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+7 (___) ___-__-__" disabled aria-describedby="call-phone-error">
+                                    <p class="field-error" id="call-phone-error" hidden></p>
+                                </div>
+                                <div class="input-group" data-contact="telegram">
+                                    <label for="telegram">Имя в Telegram</label>
+                                    <input id="telegram" name="telegram" type="text" autocomplete="off" maxlength="33" placeholder="@username" required aria-describedby="telegram-error">
+                                    <p class="field-error" id="telegram-error" hidden></p>
+                                </div>
+                                <div class="input-group" data-contact="max" hidden>
+                                    <label for="max-phone">Номер телефона для MAX</label>
+                                    <input id="max-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+7 (___) ___-__-__" disabled aria-describedby="max-hint max-phone-error">
+                                    <small id="max-hint">Укажите номер, привязанный к MAX.</small>
+                                    <p class="field-error" id="max-phone-error" hidden></p>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="email">Электронная почта <small id="email-hint">· необязательно</small></label>
+                                <input id="email" name="email" type="email" autocomplete="email" maxlength="255" placeholder="name@example.ru" aria-describedby="email-error">
+                                <p class="field-error" id="email-error" hidden></p>
+                            </div>
+                            <div class="input-group">
+                                <label for="message">Сообщение</label>
+                                <textarea id="message" name="message" rows="4" maxlength="2000" placeholder="Расскажите о задаче своими словами" required aria-describedby="message-error"></textarea>
+                                <p class="field-error" id="message-error" hidden></p>
+                            </div>
+                            <div class="input-company" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off"></div>
+                            <div class="feedback-consents">
+                                <div class="consent-item">
+                                    <label><input id="contact_consent" name="contact_consent" type="checkbox" required aria-describedby="contact_consent-error"><span>Даю согласие на обработку персональных данных для ответа на мою заявку.</span></label>
+                                    <a href="/consent/contact/" target="_blank" rel="noopener">Текст согласия</a>
+                                    <p class="field-error" id="contact_consent-error" hidden></p>
+                                </div>
+                                <div class="consent-item" id="newsletter-consent" hidden>
+                                    <label><input id="mail_data_consent" name="mail_data_consent" type="checkbox" disabled aria-describedby="mail_data_consent-error mail-data-hint"><span>Разрешаю использовать мой email для рекламной рассылки Fiontech.</span></label>
+                                    <a href="/consent/mail-data/" target="_blank" rel="noopener">Текст согласия на обработку email</a>
+                                    <small id="mail-data-hint">Необязательно. Подписку нужно подтвердить по почте. Отписаться можно в каждом письме.</small>
+                                    <p class="field-error" id="mail_data_consent-error" hidden></p>
+                                </div>
+                                <a href="/privacy/" target="_blank" rel="noopener">Политика обработки персональных данных</a>
+                            </div>
+                            <button type="submit" class="hero-primary feedback-submit">
+                                <span>Отправить</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                            </button>
+                        </fieldset>
+                        <p class="feedback-status" id="feedback-status" role="status" aria-live="polite" tabindex="-1"></p>
+                    </form>
                 </div>
-                <div class="input-group">
-                    <label for="email" class="input-label">Email</label>
-                    <input
-                        id="email"
-                        name="email"
-                        type="text"
-                        class="input"
-                        placeholder="ivanov@mail.ru"
-                        required
-                    />
-                </div>
-                <div class="input-group">
-                    <label for="tg" class="input-label">«Телеграм»</label>
-                    <input
-                        id="tg"
-                        name="tg"
-                        type="text"
-                        class="input"
-                        placeholder="@ivanov"
-                    />
-                </div>
-
-                <div class="input-group">
-                    <label for="message" class="input-label">Сообщение</label>
-                    <textarea
-                        id="message"
-                        name="message"
-                        type="text"
-                        class="input textarea"
-                        cols="30"
-                        rows="30"
-                    ></textarea>
-                </div>
-                <div class="button-group">
-                    <button type="submit" class="submit-button" download>
-                        <img
-                            src="assets/img/icons/send.svg"
-                            alt="send-icon"
-                            class="cv-icon"
-                        />
-                        <span class="cv-text">Отправить</span>
-                    </button>
-                </div>
-            </form>
+            </div>
         </section>
         <!-- /.feedback -->
-        <footer class="footer container">
-            <!-- Длинное тире (которое используют в диапазонах лет) — это en dash. -->
-            <p class="footer-text">
-                © 2024&ndash;<span id="year"></span> Анатолий Борисов. Все права
-                защищены. г. Пенза, ул. Центральная 1В. +7 (964) 871-96-53
-            </p>
+        </main>
+        <footer class="footer">
+            <div class="footer-inner site-shell">
+                <p class="footer-text">
+                    <span>© 2024&ndash;<span id="year">2026</span> Анатолий Борисов. Все права защищены.</span>
+                    <span>г. Пенза, ул. Центральная 1В.</span>
+                    <span>+7 (964) 871-96-53</span>
+                </p>
+                <div class="privacy-links">
+                    <a href="#cookie-settings" id="cookie-settings">Настройки cookie</a>
+                    <a href="/privacy/">Политика обработки персональных данных</a>
+                </div>
+            </div>
         </footer>
+        <section id="analytics-panel" class="analytics-panel" aria-labelledby="analytics-title" hidden>
+            <div class="site-shell analytics-content">
+                <div>
+                    <h2 id="analytics-title">Разрешить аналитику?</h2>
+                    <p>С вашего разрешения Яндекс Метрика будет использовать cookie и собирать данные о посещениях. Это поможет понять, какие страницы полезны. При отказе сайт и форма продолжат работать. <a href="/consent/analytics/" target="_blank" rel="noopener">Текст согласия</a></p>
+                    <p id="analytics-message" role="status"></p>
+                </div>
+                <div class="analytics-actions">
+                    <button type="button" id="analytics-decline">Отказаться</button>
+                    <button type="button" id="analytics-accept">Принять</button>
+                </div>
+            </div>
+        </section>
+        <span id="external-new-tab-note" hidden>Откроется в новой вкладке</span>
     </body>
 </html>

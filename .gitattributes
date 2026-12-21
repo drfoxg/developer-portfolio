@@ -1,1 +1,6 @@
 *.svg text eol=lf
+public/fiontech.ru/privacy/index.html text eol=lf
+public/fiontech.ru/consent/contact/index.html text eol=lf
+public/fiontech.ru/consent/analytics/index.html text eol=lf
+public/fiontech.ru/consent/mail-data/index.html text eol=lf
+public/fiontech.ru/consent/advertising/index.html text eol=lf
