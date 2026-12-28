@@ -211,12 +211,18 @@ const fiontechSettings = fiontechApi ? fetch(fiontechApi + "/form-config", {
       accept.disabled = false; return;
     }
     const result = await receipt("accept", {version});
-    const next = {choice: "accept", version, receipt: result?.receipt, expires: result?.expires};
+    // The server and the device may have different clocks. Respect both deadlines.
+    const expires = Number.isFinite(result?.expires) ? Math.min(result.expires, Date.now() + duration) : null;
+    const next = {choice: "accept", version, receipt: result?.receipt, expires};
     if (ticket !== generation) { if (result?.accepted) receipt("revoke", next); return; }
     accept.disabled = false;
-    if (!result?.accepted || !valid(next) || !write(next)) {
+    if (!result?.accepted || !valid(next)) {
       if (result?.accepted) receipt("revoke", next);
-      stop(true); message.textContent = "Не удалось сохранить согласие. Аналитика отключена."; return;
+      stop(true); message.textContent = "Не удалось подтвердить согласие на сервере. Аналитика отключена."; return;
+    }
+    if (!write(next)) {
+      receipt("revoke", next);
+      stop(true); message.textContent = "Не удалось сохранить выбор в браузере. Аналитика отключена."; return;
     }
     if (previous?.receipt) receipt("revoke", previous);
     hide(); schedule(next); start(next, ticket);
