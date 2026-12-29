@@ -21,9 +21,9 @@ header a {
 main {
     display: grid;
     gap: 24px;
-    width: min(600px, calc(100% - 32px));
+    width: min(600px, calc(100% - clamp(12px, 8%, 32px)));
     margin: clamp(24px, 7vh, 72px) auto;
-    padding: clamp(20px, 5vw, 40px);
+    padding: clamp(8px, 5%, 40px);
     background: #fff;
     border: 1px solid #c9dce6;
     border-radius: 16px;
@@ -53,7 +53,7 @@ button {
     border-radius: 8px;
     background: #7ee5ff;
     color: #081e36;
-    padding: 12px 20px;
+    padding: 12px clamp(8px, 5%, 20px);
     font: inherit;
     font-weight: 700;
     cursor: pointer;
