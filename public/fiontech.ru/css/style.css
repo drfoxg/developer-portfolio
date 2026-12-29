@@ -1118,32 +1118,69 @@
         background: var(--hero-background);
         color: var(--hero-muted);
         font-family: "Fiontech Inter", Arial, sans-serif;
+        container: site-footer / inline-size;
     }
 
     .footer-inner {
+        display: grid;
+        gap: 20px 24px;
+        grid-template-areas: "phones" "address" "info";
+        align-items: start;
         border-top: 1px solid #ffffff30;
-        padding-block: 28px 32px;
-    }
-
-    .footer-text {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 6px 24px;
-        margin: 0;
+        padding-block: 24px;
         font-size: 14px;
-        line-height: 1.5;
+        line-height: 22px;
     }
 
-    @media (max-width: 800px) {
-        .footer-text {
-            flex-direction: column;
-            align-items: flex-start;
+    .footer-group {
+        display: grid;
+        gap: 8px;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .footer-info { grid-area: info; }
+    .footer-address { grid-area: address; }
+    .footer-copyright { margin: 0; }
+
+    .footer-phones {
+        grid-area: phones;
+        justify-self: start;
+        color: var(--hero-text);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .footer-phones a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        color: inherit;
+        white-space: nowrap;
+        text-decoration: none;
+        text-underline-offset: 4px;
+    }
+
+    .footer a:hover { color: var(--hero-accent); text-decoration: underline; }
+
+    @container site-footer (width > 640px) {
+        .footer-inner {
+            grid-template-columns: minmax(0, 1fr) max-content;
+            grid-template-areas: "address phones" "info info";
         }
 
+        .footer-phones { justify-self: end; }
+        .footer-phones a { min-height: 22px; }
+    }
+
+    @container site-footer (width > 800px) {
+        .footer-inner { padding-block: 28px 32px; }
+    }
+
+    @container site-footer (width > 960px) {
         .footer-inner {
-            padding-block: 24px;
+            grid-template-columns: minmax(0, 1.5fr) minmax(max-content, 1fr) max-content;
+            grid-template-areas: "info address phones";
         }
     }
 
@@ -1491,9 +1528,9 @@
 .consent-item label input { flex: none; width: 20px; height: 20px; margin: 2px 0; accent-color: var(--hero-accent); }
 .consent-item > a, .consent-item > small, .consent-item > .field-error { margin-left: 30px; }
 .consent-item > a { justify-self: start; }
-.privacy-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 18px; font-size: 14px; line-height: 1.5; }
+.privacy-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 .privacy-links a { color: inherit; text-underline-offset: 4px; }
-.privacy-links a:focus-visible, .feedback-consents a:focus-visible { outline: 2px solid var(--hero-accent); outline-offset: 3px; }
+.footer a:focus-visible, .feedback-consents a:focus-visible { outline: 2px solid var(--hero-accent); outline-offset: 3px; }
 .analytics-panel { position: fixed; z-index: 10; inset: auto 0 0; background: #f4f9fc; border-top: 1px solid #c4d6e2; box-shadow: 0 -8px 24px #08203418; color: var(--ink); font-family: "Fiontech Inter", Arial, sans-serif; padding: 20px 0 max(20px, env(safe-area-inset-bottom)); }
 .analytics-panel[hidden] { display: none; }
 .analytics-content { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
