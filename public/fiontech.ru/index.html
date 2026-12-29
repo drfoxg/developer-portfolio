@@ -38,7 +38,7 @@
         <link rel="stylesheet" href="css/style.css?v=a5.2" />
 
         <meta name="referrer" content="no-referrer" />
-        <script defer src="js/privacy.js?v=a4.4.1"></script>
+        <script defer src="js/privacy.js?v=analytics-r5"></script>
         <!-- Основной JS -->
         <script defer src="js/main.js?v=a4.4"></script>
 
@@ -555,54 +555,54 @@
                             <fieldset class="contact-methods" aria-describedby="contact_method-error">
                                 <legend>Выберите удобный способ связи</legend>
                                 <div class="contact-choices">
-                                    <label><input type="radio" name="contact_method" value="call" required><span>Звонок</span></label>
-                                    <label><input type="radio" name="contact_method" value="telegram" checked><span>Telegram</span></label>
-                                    <label><input type="radio" name="contact_method" value="max"><span>MAX</span></label>
+                                    <label><input class="ym-disable-keys" type="radio" name="contact_method" value="call" required><span>Звонок</span></label>
+                                    <label><input class="ym-disable-keys" type="radio" name="contact_method" value="telegram" checked><span>Telegram</span></label>
+                                    <label><input class="ym-disable-keys" type="radio" name="contact_method" value="max"><span>MAX</span></label>
                                 </div>
                                 <p class="field-error" id="contact_method-error" hidden></p>
                             </fieldset>
                             <div class="feedback-pair">
                                 <div class="input-group">
                                     <label for="username">Ваше имя</label>
-                                    <input id="username" name="username" type="text" autocomplete="name" maxlength="100" placeholder="Как к вам обращаться?" required aria-describedby="username-error">
+                                    <input class="ym-disable-keys" id="username" name="username" type="text" autocomplete="name" maxlength="100" placeholder="Как к вам обращаться?" required aria-describedby="username-error">
                                     <p class="field-error" id="username-error" hidden></p>
                                 </div>
                                 <div class="input-group" data-contact="call" hidden>
                                     <label for="call-phone">Номер телефона</label>
-                                    <input id="call-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+7 (___) ___-__-__" disabled aria-describedby="call-phone-error">
+                                    <input class="ym-disable-keys" id="call-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+7 (___) ___-__-__" disabled aria-describedby="call-phone-error">
                                     <p class="field-error" id="call-phone-error" hidden></p>
                                 </div>
                                 <div class="input-group" data-contact="telegram">
                                     <label for="telegram">Имя в Telegram</label>
-                                    <input id="telegram" name="telegram" type="text" autocomplete="off" maxlength="33" placeholder="@username" required aria-describedby="telegram-error">
+                                    <input class="ym-disable-keys" id="telegram" name="telegram" type="text" autocomplete="off" maxlength="33" placeholder="@username" required aria-describedby="telegram-error">
                                     <p class="field-error" id="telegram-error" hidden></p>
                                 </div>
                                 <div class="input-group" data-contact="max" hidden>
                                     <label for="max-phone">Номер телефона для MAX</label>
-                                    <input id="max-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+7 (___) ___-__-__" disabled aria-describedby="max-hint max-phone-error">
+                                    <input class="ym-disable-keys" id="max-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+7 (___) ___-__-__" disabled aria-describedby="max-hint max-phone-error">
                                     <small id="max-hint">Укажите номер, привязанный к MAX.</small>
                                     <p class="field-error" id="max-phone-error" hidden></p>
                                 </div>
                             </div>
                             <div class="input-group">
                                 <label for="email">Электронная почта <small id="email-hint">· необязательно</small></label>
-                                <input id="email" name="email" type="email" autocomplete="email" maxlength="255" placeholder="name@example.ru" aria-describedby="email-error">
+                                <input class="ym-disable-keys" id="email" name="email" type="email" autocomplete="email" maxlength="255" placeholder="name@example.ru" aria-describedby="email-error">
                                 <p class="field-error" id="email-error" hidden></p>
                             </div>
                             <div class="input-group">
                                 <label for="message">Сообщение</label>
-                                <textarea id="message" name="message" rows="4" maxlength="2000" placeholder="Расскажите о задаче своими словами" required aria-describedby="message-error"></textarea>
+                                <textarea class="ym-disable-keys" id="message" name="message" rows="4" maxlength="2000" placeholder="Расскажите о задаче своими словами" required aria-describedby="message-error"></textarea>
                                 <p class="field-error" id="message-error" hidden></p>
                             </div>
-                            <div class="input-company" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off"></div>
+                            <div class="input-company" aria-hidden="true"><input class="ym-disable-keys" type="text" name="company" tabindex="-1" autocomplete="off"></div>
                             <div class="feedback-consents">
                                 <div class="consent-item">
-                                    <label><input id="contact_consent" name="contact_consent" type="checkbox" required aria-describedby="contact_consent-error"><span>Даю согласие на обработку персональных данных для ответа на мою заявку.</span></label>
+                                    <label><input class="ym-disable-keys" id="contact_consent" name="contact_consent" type="checkbox" required aria-describedby="contact_consent-error"><span>Даю согласие на обработку персональных данных для ответа на мою заявку.</span></label>
                                     <a href="/consent/contact/" target="_blank" rel="noopener">Текст согласия</a>
                                     <p class="field-error" id="contact_consent-error" hidden></p>
                                 </div>
                                 <div class="consent-item" id="newsletter-consent" hidden>
-                                    <label><input id="mail_data_consent" name="mail_data_consent" type="checkbox" disabled aria-describedby="mail_data_consent-error mail-data-hint"><span>Разрешаю использовать мой email для рекламной рассылки Fiontech.</span></label>
+                                    <label><input class="ym-disable-keys" id="mail_data_consent" name="mail_data_consent" type="checkbox" disabled aria-describedby="mail_data_consent-error mail-data-hint"><span>Разрешаю использовать мой email для рекламной рассылки Fiontech.</span></label>
                                     <a href="/consent/mail-data/" target="_blank" rel="noopener">Текст согласия на обработку email</a>
                                     <small id="mail-data-hint">Необязательно. Подписку нужно подтвердить по почте. Отписаться можно в каждом письме.</small>
                                     <p class="field-error" id="mail_data_consent-error" hidden></p>
@@ -637,7 +637,7 @@
             <div class="site-shell analytics-content">
                 <div>
                     <h2 id="analytics-title">Разрешить аналитику?</h2>
-                    <p>С вашего разрешения Яндекс Метрика будет использовать cookie и собирать данные о посещениях. Это поможет понять, какие страницы полезны. При отказе сайт и форма продолжат работать. <a href="/consent/analytics/" target="_blank" rel="noopener">Текст согласия</a></p>
+                    <p>Яндекс Метрика использует cookie и записывает действия на странице через Вебвизор. Работают карты ссылок, кликов и скроллинга, а также аналитика форм. Вводимые значения скрыты. При отказе сайт и форма продолжат работать. <a href="/consent/analytics/" target="_blank" rel="noopener">Текст согласия</a></p>
                     <p id="analytics-message" role="status"></p>
                 </div>
                 <div class="analytics-actions">
