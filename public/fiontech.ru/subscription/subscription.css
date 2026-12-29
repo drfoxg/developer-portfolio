@@ -6,7 +6,7 @@ body {
     font: 16px/1.6 Inter, Arial, sans-serif;
     overflow-wrap: anywhere;
 }
-header { background: #081e36; padding: 18px 20px; }
+header { background: #081e36; padding: 16px; }
 header a {
     display: flex;
     align-items: center;
@@ -15,50 +15,55 @@ header a {
     margin: auto;
     color: #f7faff;
     font-size: 23px;
-    font-weight: bold;
+    font-weight: 700;
     text-decoration: none;
 }
 main {
-    width: min(780px, 100% - 32px);
-    margin: clamp(28px, 7vh, 72px) auto;
+    display: grid;
+    gap: 24px;
+    width: min(600px, calc(100% - 32px));
+    margin: clamp(24px, 7vh, 72px) auto;
     padding: clamp(20px, 5vw, 40px);
-    text-align: center;
-    background: white;
+    background: #fff;
     border: 1px solid #c9dce6;
     border-radius: 16px;
 }
-main:has(#terms[hidden]) { max-width: 560px; }
-#terms { text-align: left; }
-h1, h2 { margin: 0 0 18px; line-height: 1.25; text-wrap: balance; }
-h1 { font-size: clamp(23px, 4vw, 30px); }
-h2 { font-size: 21px; margin-top: 26px; }
-.meta { font-size: 14px; color: #40596e; }
-.intro { background: #edf7fb; padding: 16px; border-left: 4px solid #00789b; }
+.subscription-state, .subscription-actions { display: grid; justify-items: start; }
+.subscription-state { gap: 12px; }
+.subscription-actions { gap: 16px; }
+h1, p { margin: 0; }
+h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.2; }
+#terms { margin-top: 4px; color: #40596e; }
+#error { color: #a11a29; }
 .success::before {
-    content: "✓";
+    content: "✓" / "";
     display: inline-block;
     margin-right: 10px;
     width: 30px;
-    font: bold 22px/30px Arial, sans-serif;
+    text-align: center;
+    font: bold 20px/30px Arial, sans-serif;
     border-radius: 50%;
-    color: white;
+    color: #fff;
     background: #21834a;
 }
 button {
-    display: block;
-    margin: 24px auto 12px;
-    min-height: 54px;
+    max-width: 100%;
+    min-height: 52px;
     border: 0;
     border-radius: 8px;
     background: #7ee5ff;
     color: #081e36;
-    padding: 14px 23px;
+    padding: 12px 20px;
     font: inherit;
-    font-weight: bold;
+    font-weight: 700;
     cursor: pointer;
 }
-button[hidden] { display: none; }
+button:hover:not(:disabled) { background: #a6eeff; }
 button:disabled { cursor: wait; opacity: .75; }
 a { color: #005b86; text-underline-offset: 3px; }
-main > a { display: inline-block; padding: 10px 0; }
+.subscription-actions > a { display: grid; align-items: center; min-height: 44px; }
 :focus-visible { outline: 3px solid #00749e; outline-offset: 4px; }
+header :focus-visible { outline-color: #7ee5ff; }
+@media (max-width: 540px) {
+    button { width: 100%; }
+}
