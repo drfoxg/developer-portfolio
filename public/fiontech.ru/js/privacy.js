@@ -47,7 +47,7 @@ const fiontechSettings = fiontechApi ? fetch(fiontechApi + "/form-config", {
     return !!state && state.version === settings?.versions?.analytics &&
       ["accept", "decline"].includes(state.choice) && Number.isFinite(state.expires) &&
       state.expires > Date.now() && state.expires <= Date.now() + duration &&
-      (state.choice === "decline" || /^[a-f0-9]{64}$/.test(state.receipt));
+      (state.choice === "decline" || (state.behaviorReports === true && /^[a-f0-9]{64}$/.test(state.receipt)));
   }
 
   function layout() {
@@ -139,13 +139,14 @@ const fiontechSettings = fiontechApi ? fetch(fiontechApi + "/form-config", {
   }
 
   function start(state, ticket) {
-    if (started || script || !settings?.analytics || !valid(state) || stored()?.receipt !== state.receipt || ticket !== generation) return;
+    if (initialized || (script && !started) || !settings?.analytics || !valid(state) || stored()?.receipt !== state.receipt || ticket !== generation) return;
     const local = location.origin === "http://127.0.0.1:18725" && settings.analytics_mode === "local";
     const real = location.origin === "https://fiontech.ru" && settings.analytics_mode === "real";
     if (!local && !real) return;
     activeReceipt = state.receipt;
     rememberOwnership();
     beforeAnalytics = analyticsNames();
+    if (started) { initialize(); return; }
     // Official loader queue, created only after the server and local storage confirm consent.
     window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
     window.ym.l = +new Date();
@@ -153,18 +154,24 @@ const fiontechSettings = fiontechApi ? fetch(fiontechApi + "/form-config", {
     script.async = true;
     script.referrerPolicy = "no-referrer";
     script.src = local ? "/_test/metrica.js" : "https://mc.yandex.ru/metrika/tag.js?id=" + counter;
-    script.onload = () => {
-      if (ticket !== generation || !valid(stored()) || stored()?.receipt !== state.receipt) { stop(true); return; }
+    script.onload = initialize;
+    script.onerror = () => {
+      if (ticket !== generation) return;
+      script?.remove(); script = null; window[disableKey] = true;
+    };
+    document.head.append(script);
+
+    function initialize() {
+      if (ticket !== generation) return;
+      if (!valid(stored()) || stored()?.receipt !== state.receipt) { stop(true); return; }
       window[disableKey] = false;
       started = initialized = true;
-      window.ym(counter, "init", {webvisor: false, clickmap: false, ecommerce: false, trackLinks: false, trackHash: false,
+      window.ym(counter, "init", {webvisor: true, clickmap: true, ecommerce: false, trackLinks: true, trackHash: false,
         disableYtm: true, accurateTrackBounce: true, defer: true, sendTitle: false});
       window.ym(counter, "hit", "https://fiontech.ru/", {referer: ""});
       rememberOwnership();
       setTimeout(() => { if (initialized) rememberOwnership(); }, 1000);
-    };
-    script.onerror = () => { script?.remove(); script = null; window[disableKey] = true; };
-    document.head.append(script);
+    }
   }
 
   function schedule(state) {
@@ -206,14 +213,14 @@ const fiontechSettings = fiontechApi ? fetch(fiontechApi + "/form-config", {
     message.textContent = "";
     accept.disabled = true;
     const version = settings?.versions?.analytics;
-    if (!settings?.analytics || !version) {
+    if (!settings?.analytics || version !== "analytics-r5") {
       message.textContent = "Аналитика сейчас недоступна. Можно отказаться и продолжить просмотр.";
       accept.disabled = false; return;
     }
     const result = await receipt("accept", {version});
     // The server and the device may have different clocks. Respect both deadlines.
     const expires = Number.isFinite(result?.expires) ? Math.min(result.expires, Date.now() + duration) : null;
-    const next = {choice: "accept", version, receipt: result?.receipt, expires};
+    const next = {choice: "accept", behaviorReports: true, version, receipt: result?.receipt, expires};
     if (ticket !== generation) { if (result?.accepted) receipt("revoke", next); return; }
     accept.disabled = false;
     if (!result?.accepted || !valid(next)) {
