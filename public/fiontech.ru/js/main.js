@@ -68,7 +68,9 @@ function validateFeedback() {
   for (const field of fields) {
     const value = field.value.trim();
     let error = "";
-    if (field.required && !value) error = "Заполните это поле.";
+    if (field.required && !value) {
+      error = field === emailField ? "Укажите email для подписки или снимите отметку" : "Заполните это поле.";
+    }
     else if (value.length > field.maxLength) error = `Допустимо не более ${field.maxLength} символов.`;
     else if (field.name === "phone" && !/^\+?\d{7,15}$/.test(value.replace(/[\s()-]/g, ""))) {
       error = "Укажите от 7 до 15 цифр номера телефона.";

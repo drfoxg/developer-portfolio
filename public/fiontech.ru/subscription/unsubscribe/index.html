@@ -12,10 +12,17 @@
 <body data-action="unsubscribe">
     <header><a href="/"><img src="/assets/img/logo.svg" width="30" height="21" alt="">Fiontech</a></header>
     <main>
-        <section id="terms" hidden></section>
-        <h1 id="status" role="status">Проверяем ссылку…</h1>
-        <button type="button" hidden></button>
-        <a href="/">На главную</a>
+        <section aria-labelledby="status" class="subscription-state">
+            <h1 id="status" aria-live="polite" tabindex="-1">Проверяем ссылку…</h1>
+            <p id="description" hidden></p>
+            <p id="terms" hidden></p>
+        </section>
+        <div class="subscription-actions">
+            <button type="button" hidden></button>
+            <p id="error" role="alert" hidden></p>
+            <a href="/">На главную</a>
+        </div>
+        <span id="new-tab-note" hidden>Откроется в новой вкладке</span>
     </main>
     <noscript>Для проверки ссылки включите JavaScript.</noscript>
 </body>

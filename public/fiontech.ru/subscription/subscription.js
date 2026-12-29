@@ -2,12 +2,13 @@
 
 const api = "https://blog.sulfurfun.ru/api/v2/subscription/";
 const action = document.body.dataset.action;
-const statusText = document.getElementById("status");
+const heading = document.getElementById("status");
+const description = document.getElementById("description");
 const terms = document.getElementById("terms");
+const error = document.getElementById("error");
 const button = document.querySelector("button");
 const token = location.hash.slice(1);
-const invalid = "Ссылка недействительна. Запросите новую через форму на главной странице.";
-const unavailable = "Не удалось проверить подписку. Обновите страницу и попробуйте снова.";
+let run = 0;
 
 async function request(endpoint, data) {
     const response = await fetch(api + endpoint, {
@@ -19,76 +20,127 @@ async function request(endpoint, data) {
         signal: AbortSignal.timeout(12000),
     });
     if (response.status === 422) return {status: "invalid"};
-    if (!response.ok) throw new Error();
+    if (!response.ok) throw new Error("Subscription request failed");
     return response.json();
 }
 
-function show(text, success = false) {
-    terms.hidden = button.hidden = true;
-    statusText.classList.toggle("success", success);
-    statusText.textContent = text;
+function legalLink(anchor, text) {
+    const link = document.createElement("a");
+    link.href = "/privacy/#" + anchor;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-describedby", "new-tab-note");
+    link.textContent = text;
+    return link;
 }
 
-async function documentContent(name, hash) {
-    const response = await fetch("/consent/" + name + "/", {cache: "no-store"});
-    if (!response.ok) throw new Error();
-    const bytes = await response.arrayBuffer();
-    const digest = await crypto.subtle.digest("SHA-256", bytes);
-    const actual = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
-    if (actual !== hash) throw new Error();
-    const page = new DOMParser().parseFromString(new TextDecoder().decode(bytes), "text/html");
-    return page.querySelector("main");
+function show({title, copy = "", details = [], label, submit, success = false}, focus = false) {
+    heading.textContent = title;
+    heading.classList.toggle("success", success);
+    description.textContent = copy;
+    description.hidden = !copy;
+    terms.replaceChildren(...details);
+    terms.hidden = !details.length;
+    error.hidden = true;
+    button.hidden = !submit;
+    button.disabled = false;
+    button.textContent = label || "";
+    button.onclick = submit || null;
+    if (focus) heading.focus();
 }
 
-async function check() {
-    if (!/^[a-f0-9]{64}$/.test(token)) return show(invalid);
-    const data = await request("status", {action});
-    if (action === "unsubscribe" && data.status === "unsubscribed") return show("Вы отписались от рассылки");
-    if (action === "confirm" && data.status === "active") return show("Вы подписались на рассылку", true);
-    let permission;
-    if (action === "confirm" && data.sha256) {
-        const advertising = await documentContent("advertising", data.sha256);
-        terms.replaceChildren(...advertising.children);
-        if (data.renew) {
-            await documentContent("mail-data", data.mail_sha256);
-            const label = document.createElement("label");
-            permission = document.createElement("input");
-            permission.type = "checkbox";
-            const link = document.createElement("a");
-            link.href = "/consent/mail-data/";
-            link.target = "_blank";
-            link.rel = "noopener";
-            link.textContent = "согласие на обработку email для рассылки";
-            label.append(permission, " Даю ", link, ".");
-            terms.append(label);
-            permission.onchange = () => { button.disabled = !permission.checked; };
-        }
-        terms.hidden = false;
-        statusText.textContent = data.status === "unsubscribed" ? "Вы отписались. Хотите подписаться снова?" : "";
-        button.textContent = "Согласен получать рекламу";
-    } else if (action === "unsubscribe" && data.status === "active") {
-        statusText.textContent = "Отписаться от писем Fiontech?";
-        button.textContent = "Отписаться";
-    } else return show(invalid);
-    button.hidden = false;
-    button.disabled = !!permission;
-    button.onclick = async () => {
+function invalid(focus) {
+    const mail = document.createElement("a");
+    mail.href = "mailto:fiontech.ru@yandex.ru";
+    mail.textContent = "fiontech.ru@yandex.ru";
+    show({
+        title: "Не удалось проверить ссылку",
+        details: action === "unsubscribe"
+            ? ["Чтобы отказаться от рассылки, напишите на ", mail, " с адреса подписки."]
+            : ["Запросите новое письмо через форму на главной странице или напишите на ", mail, "."],
+    }, focus);
+}
+
+const subscribed = {title: "Вы подписаны на рассылку Fiontech", success: true};
+const unsubscribed = {title: "Вы отписались от рекламных писем Fiontech", success: true};
+const alreadyUnsubscribed = {title: "Вы уже отписались от рекламных писем Fiontech"};
+
+async function check(focus = false) {
+    const currentRun = ++run;
+    if (!/^[a-f0-9]{64}$/.test(token)) return invalid(focus);
+    let data;
+    try {
+        data = await request("status", {action});
+    } catch {
+        if (currentRun !== run) return;
+        return show({
+            title: "Не удалось загрузить статус подписки",
+            label: "Повторить",
+            submit: () => check(true),
+        }, focus);
+    }
+    if (currentRun !== run) return;
+
+    const submit = (endpoint, fields = {}) => async event => {
+        if (event.detail > 1 || button.disabled || currentRun !== run) return;
         button.disabled = true;
+        button.setAttribute("aria-busy", "true");
+        error.hidden = true;
         try {
-            const result = await request(action, {
-                version: data.version,
-                mail_version: permission?.checked ? data.mail_version : undefined,
-            });
-            if (!result.accepted) return await check();
-            if (action === "confirm") show("Вы подписались на рассылку", true);
-            else show("Вы отписались от рассылки");
+            const result = await request(endpoint, fields);
+            if (currentRun !== run) return;
+            if (!result.accepted || endpoint === "renew") return await check(true);
+            show(endpoint === "confirm" ? subscribed : result.changed === false ? alreadyUnsubscribed : unsubscribed, true);
         } catch {
-            show(unavailable);
+            if (currentRun !== run) return;
+            error.textContent = "Не удалось выполнить действие. Попробуйте ещё раз.";
+            error.hidden = false;
+            button.disabled = false;
+            button.focus();
+        } finally {
+            button.removeAttribute("aria-busy");
         }
     };
+
+    if (action === "unsubscribe") {
+        if (data.status === "unsubscribed") return show(alreadyUnsubscribed, focus);
+        if (!["active", "pending"].includes(data.status)) return invalid(focus);
+        return show({
+            title: "Отписаться от рекламных писем Fiontech?",
+            copy: "Отказ действует для адреса этой рассылки.",
+            label: "Отписаться",
+            submit: submit("unsubscribe"),
+        }, focus);
+    }
+
+    if (data.status === "active") return show(subscribed, focus);
+    if (data.step === "permission" && data.mail_version === "mail-data-r7") {
+        return show({
+            title: data.status === "unsubscribed" ? "Вы отписались от рассылки" : "Подтвердите обработку email",
+            copy: data.status === "unsubscribed"
+                ? "Рекламные письма Fiontech больше не приходят. Вы можете подписаться снова."
+                : "Для оформления подписки нужно подтвердить согласие на обработку адреса.",
+            details: ["Нажимая кнопку, я разрешаю Fiontech ", legalLink("marketing-data", "обработать мой email"), " для оформления подписки."],
+            label: data.status === "unsubscribed" ? "Подписаться снова" : "Разрешить обработку email",
+            submit: submit("renew", {mail_version: data.mail_version}),
+        }, focus);
+    }
+    if (data.step === "advertising" && data.version === "advertising-r7") {
+        return show({
+            title: "Подтвердите подписку",
+            copy: "Fiontech будет присылать вам по электронной почте новости об услугах, акциях и рекламные предложения.",
+            details: [legalLink("advertising", "Условия получения рекламы")],
+            label: "Согласен получать рекламу по электронной почте",
+            submit: submit("confirm", {version: data.version, renewal: data.renewal || undefined}),
+        }, focus);
+    }
+    if (["permission", "advertising"].includes(data.step) || data.version) {
+        return show({title: "Условия подписки обновляются", copy: "Попробуйте открыть ссылку позднее."}, focus);
+    }
+    invalid(focus);
 }
 
-check().catch(() => show(unavailable));
+check();
 window.addEventListener("pageshow", event => {
-    if (event.persisted) check().catch(() => show(unavailable));
+    if (event.persisted) check();
 });
