@@ -1,24 +1,29 @@
 "use strict";
 
-const api = "https://blog.sulfurfun.ru/api/v2/subscription/";
 const action = document.body.dataset.action;
 const heading = document.getElementById("status");
 const description = document.getElementById("description");
 const terms = document.getElementById("terms");
 const error = document.getElementById("error");
-const button = document.querySelector("button");
+const button = document.querySelector(".subscription-actions button");
 const token = location.hash.slice(1);
+const personalLink = location.href.includes("#") || new URLSearchParams(location.search).has("token");
 let run = 0;
 
-async function request(endpoint, data) {
-    const response = await fetch(api + endpoint, {
+function send(endpoint, data) {
+    if (!fiontechApi) throw new Error("Subscription API unavailable");
+    return fetch(fiontechApi + "/subscription/" + endpoint, {
         method: "POST",
         headers: {"Content-Type": "application/json", Accept: "application/json"},
         credentials: "omit",
         cache: "no-store",
-        body: JSON.stringify({token, ...data}),
+        body: JSON.stringify(data),
         signal: AbortSignal.timeout(12000),
     });
+}
+
+async function request(endpoint, data) {
+    const response = await send(endpoint, {token, ...data});
     if (response.status === 422) return {status: "invalid"};
     if (!response.ok) throw new Error("Subscription request failed");
     return response.json();
@@ -53,10 +58,13 @@ function invalid(focus) {
     const mail = document.createElement("a");
     mail.href = "mailto:fiontech.ru@yandex.ru";
     mail.textContent = "fiontech.ru@yandex.ru";
+    const emailFormLink = document.createElement("a");
+    emailFormLink.href = "/subscription/unsubscribe/";
+    emailFormLink.textContent = "Отписаться по email";
     show({
         title: "Не удалось проверить ссылку",
         details: action === "unsubscribe"
-            ? ["Чтобы отказаться от рассылки, напишите на ", mail, " с адреса подписки."]
+            ? [emailFormLink, " или напишите на ", mail, " с адреса подписки."]
             : ["Запросите новое письмо через форму на главной странице или напишите на ", mail, "."],
     }, focus);
 }
@@ -140,7 +148,76 @@ async function check(focus = false) {
     invalid(focus);
 }
 
-check();
-window.addEventListener("pageshow", event => {
-    if (event.persisted) check();
-});
+function showEmailForm() {
+    const form = document.getElementById("unsubscribe-form");
+    const email = document.getElementById("unsubscribe-email");
+    const feedback = document.getElementById("unsubscribe-error");
+    const submit = form.querySelector("button");
+    const contact = document.createElement("a");
+    contact.href = "mailto:fiontech.ru@yandex.ru";
+    contact.textContent = "fiontech.ru@yandex.ru";
+    document.body.dataset.emailUnsubscribe = "";
+    show({title: "Отказаться от рассылки", copy: "Укажите адрес, на который приходят рекламные письма Fiontech."});
+    form.hidden = false;
+
+    function report(message, fieldError = false) {
+        feedback.replaceChildren(...message);
+        feedback.hidden = !message.length;
+        if (fieldError) email.setAttribute("aria-invalid", "true");
+        else email.removeAttribute("aria-invalid");
+    }
+
+    email.addEventListener("input", () => report([]));
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (submit.disabled) return;
+        const address = email.value.trim();
+        if (!address || !email.validity.valid) {
+            report([address ? "Проверьте адрес электронной почты." : "Укажите электронную почту."], true);
+            email.focus();
+            return;
+        }
+
+        report([]);
+        submit.disabled = true;
+        email.readOnly = true;
+        submit.textContent = "Отписываем…";
+        submit.setAttribute("aria-busy", "true");
+        try {
+            const response = await send("unsubscribe-by-email", {email: address});
+            if (response.status === 422) {
+                report(["Проверьте адрес электронной почты."], true);
+                email.focus();
+            } else if (response.status === 429) {
+                report(["Слишком много попыток. Попробуйте чуть позже."]);
+            } else if (response.ok && (await response.json()).accepted === true) {
+                form.reset();
+                form.hidden = true;
+                show({
+                    title: "Запрос обработан",
+                    copy: "Если на этот адрес была оформлена подписка, рекламные письма Fiontech больше не придут.",
+                    success: true,
+                }, true);
+            } else {
+                throw new Error("Unsubscribe request failed");
+            }
+        } catch {
+            report(["Не удалось обработать запрос. Попробуйте ещё раз или напишите на ", contact, "."]);
+        } finally {
+            submit.disabled = false;
+            email.readOnly = false;
+            submit.textContent = "Отписаться";
+            submit.removeAttribute("aria-busy");
+        }
+    });
+}
+
+if (action === "unsubscribe" && !personalLink) {
+    showEmailForm();
+} else {
+    check();
+    window.addEventListener("pageshow", event => {
+        if (event.persisted) check();
+    });
+}
+window.addEventListener("hashchange", () => location.reload());

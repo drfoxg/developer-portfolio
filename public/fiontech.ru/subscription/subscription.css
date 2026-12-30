@@ -31,6 +31,26 @@ main {
 .subscription-state, .subscription-actions { display: grid; justify-items: start; }
 .subscription-state { gap: 12px; }
 .subscription-actions { gap: 16px; }
+body[data-email-unsubscribe] main {
+    width: min(480px, calc(100% - clamp(24px, 8%, 32px)));
+    padding: clamp(16px, 5%, 32px);
+}
+.unsubscribe-form { display: grid; gap: 8px; }
+.unsubscribe-form[hidden] { display: none; }
+.unsubscribe-form label { font-weight: 700; }
+.unsubscribe-form input {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid #7895aa;
+    border-radius: 8px;
+    color: inherit;
+    background: #fff;
+    font: inherit;
+}
+.unsubscribe-form button { justify-self: start; margin-top: 8px; }
+#unsubscribe-error { color: #a11a29; }
+.unsubscribe-form input[aria-invalid="true"] { border-color: #a11a29; }
 h1, p { margin: 0; }
 h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.2; }
 #terms { margin-top: 4px; color: #40596e; }
