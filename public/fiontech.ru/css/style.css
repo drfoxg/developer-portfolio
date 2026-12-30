@@ -1100,11 +1100,27 @@
         cursor: wait;
     }
 
+    .feedback-unsubscribe {
+        display: block;
+        width: fit-content;
+        margin-top: 14px;
+        color: var(--hero-accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .feedback-unsubscribe:hover { color: #fff; }
+    .feedback-unsubscribe:focus-visible {
+        outline: 2px solid var(--hero-accent);
+        outline-offset: 4px;
+    }
+
     @media (max-width: 600px) {
         .feedback-pair { grid-template-columns: minmax(0, 1fr); }
         .contact-choices { gap: 6px; }
         .contact-choices span { font-size: 14px; gap: 7px; }
         .feedback-submit { width: 100%; }
+        .feedback-unsubscribe { margin-inline: auto; text-align: center; }
         .contact-methods legend { font-size: 17px; }
     }
 
